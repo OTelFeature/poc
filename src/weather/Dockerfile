@@ -8,7 +8,7 @@ ARG OTELFEATURE_EXTENSION_SOURCE=release
 # ── OTel agent download ─────────────────────────────────────────────
 # Separate stage so the runtime image doesn't need wget/curl installed.
 # Alpine ships wget in its BusyBox base — no package install needed.
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS otel-agent
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS otel-agent
 
 # Pinned for reproducibility — update as new versions are released.
 # See https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases
@@ -29,7 +29,7 @@ RUN wget -q -O /opentelemetry-javaagent.jar \
 #                       branch is rebuilt.
 # (declared at the top: an ARG used in FROM must come before the first FROM)
 
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS extension-release
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS extension-release
 ARG OTELFEATURE_EXTENSION_VERSION=v0.5.0
 RUN wget -q -O /otelfeature-java-extension.jar \
     https://github.com/OTelFeature/otelfeature-java-extension/releases/download/${OTELFEATURE_EXTENSION_VERSION}/otelfeature-java-extension.jar
