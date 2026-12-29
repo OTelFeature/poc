@@ -832,13 +832,14 @@ The ratio is decided when a trace starts, before anyone knows whether it will fa
 | Error rate | more than 5 % errors among at least 10 requests |
 | New errors | at least 5 errors on one route within 60 seconds, where normal is none (this one needs no second period) |
 | Latency | a 95th percentile above 3 times normal and above 200 ms |
-| Request rate | less than half of normal, or no metrics at all |
+| Uneven load times | a 95th percentile far above the median, where normally it is not (limit set in rehearsal) |
+| Request rate | less than half of normal, more than twice normal, or no metrics at all |
 
 **Hiccups.** A single period outside the range opens no incident and is noted as a hiccup. An incident that subsides before an adjustment took effect is noted as one too. Three hiccups of the same indicator and service within 10 minutes make the agent investigate. Services export metrics at least every 5 seconds, so a shorter hiccup is noted by its count of failed requests, but its duration is not known.
 
 **Per instance.** The rules are applied to each service and to each of its instances. When only some instances are outside their normal range, the incident names them. An instance is also compared with its siblings: a value above 3 times the median of the others counts as outside, even without a known normal.
 
-An incident subsides after three consecutive periods in which none of these holds. While no normal is known, only the error rate counts. All three indicators come from `http.server.request.duration`, because sampling removes spans but not metric points (UC-005 BR-001).
+An incident subsides after three consecutive periods in which none of these holds. While no normal is known, only the error rate counts. These indicators come from `http.server.request.duration`, because sampling removes spans but not metric points (UC-005 BR-001).
 
 ### Failure catalog
 

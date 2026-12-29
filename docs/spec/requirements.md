@@ -86,7 +86,7 @@ Domain terms are defined in the [glossary](glossary.md).
 | FR-032 | Live overview | As an operator, I want to see each service's indicators, the map, the current rung and active adjustments so that I know what the loop is doing. | High | Open |
 | FR-033 | Ask about the system | As an operator, I want to ask about the running system in plain language so that I need no query language. | High | Open |
 | FR-034 | Make views | As an operator, I want the agent to make a view from indicators so that I see what matters for the current question. | Medium | Open |
-| FR-035 | Detect incidents | As an operator, I want an incident opened when a service's error rate, latency or request rate leaves its normal range so that the agent starts without being asked. | High | Open |
+| FR-035 | Detect incidents | As an operator, I want an incident opened for the usual problems (more errors, slower or uneven responses, unexpectedly high or missing load) so that the agent starts without being asked. | High | Open |
 | FR-036 | Investigate | As an operator, I want the agent to investigate an incident and state a finding with its evidence so that I can check its reasoning. | High | Open |
 | FR-037 | Step down the ladder | As an agent, I want to turn on more spans, then attributes and events, then logs so that I can locate and explain a failure. | High | Open |
 | FR-038 | Enforce limits | As an operator, I want the flag service to refuse changes beyond a writer's limits so that safety does not depend on the agent's behaviour. | High | Open |

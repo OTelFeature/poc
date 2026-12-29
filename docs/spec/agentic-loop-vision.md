@@ -44,7 +44,7 @@ Everything else stays: flagd, the existing flags, Postgres, Aspire, the opt-in D
 An autonomous feedback loop:
 
 1. **Observe.** The demo stack's Collector also sends its telemetry to a new component, the observer. The observer keeps a short window in memory, derives indicators from it and discards the raw data. No telemetry backend is involved.
-2. **Detect.** The observer opens an incident when a service returns more errors, gets slower or handles fewer requests than normal. This is plain arithmetic, not a model's opinion.
+2. **Detect.** The observer opens an incident when a service returns more errors, gets slower or uneven, or handles unexpectedly many or few requests. This is plain arithmetic, not a model's opinion.
 3. **Locate.** An agent reads metrics and the map, and raises sampling and spans through flagd where it needs a closer look.
 4. **Explain.** It narrows down to one service, its parent or a route, turns on attributes and events there, and names the likely root cause.
 5. **Mitigate.** It proposes a feature flag that works around the cause. The operator approves, the flag flips, and the metrics show whether it helped.
@@ -137,3 +137,4 @@ Numbered on from D1 to D6 in [vision.md](vision.md#decisions-taken-in-inception)
 | D17 | The talk builds up in iterations. The first shows one instance only, and Juliano steps in to ask about the others of the service (Simon, 2026-12-29). |
 | D18 | Hiccups are a known problem of the approach and are covered as far as possible: noted, trapped, and named as a limit (raised by Simon, 2026-12-29). |
 | D19 | One spec for the whole project, in this repository (Simon, 2026-12-29). |
+| D20 | The demo is about the agent. That plain targeting rules can be enough for known problems is a discussion point of the talk, not a component to build (Simon, 2026-12-29). |

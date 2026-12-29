@@ -41,6 +41,28 @@ The wording is a sketch for the speakers. What the system has to show in each it
 
 **In reserve: "And if it is over before your agent wakes up?"** The honest answer is part of the trade-offs: metrics still show that it happened, a trap catches it when it returns, and a hiccup that comes once stays partly unexplained. It has no part of its own in the demo.
 
+## What the agent reacts to
+
+Not errors alone, but the usual problems. In each case the agent notices, looks closer, explains and suggests, and the operator approves.
+
+| The agent notices | It may suggest |
+|---|---|
+| More errors than normal | work around the failing part, or switch the release back |
+| Slower responses | bypass the slow part, such as the database |
+| Load times that vary a lot | look closer first; often it is a single instance |
+| Unexpectedly high load | limit the load, and add no telemetry on top |
+| A service gone quiet | answer without it |
+
+## Discussion point: is a plain rule engine enough?
+
+Targeting is already a rule engine. With good conventions for metrics and spans, a rule such as "error rate above 5 %, then sample everything" works in each service, needs no agent, and is quicker, cheaper and more predictable.
+
+- **For it:** the known problems. Whoever has only those may not need an agent, and the talk says so.
+- **Against it:** a targeting rule sees one process, not its siblings or its parent. It does what its author expected. And it reacts, but explains nothing. No rule would have told us that `Jörg`, `Zoë` and `Łukasz` have something in common.
+- **Together:** the rule reacts first, the agent takes over where it ends. What the agent finds can become the next rule.
+
+A good place for it is between parts 2 and 3. Juliano: "With good conventions, couldn't I just write rules for this?" Simon: "For the problems you already know, yes." Then comes Jörg.
+
 ## Running order
 
 | Part | Failure | Use cases | Minutes |
