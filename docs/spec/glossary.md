@@ -13,7 +13,7 @@ here.
 | Maintainer | Someone who develops the extensions or the demo stack. | |
 | Extension | One of the two OTelFeature packages, `otelfeature-instrument` (Python) or `otelfeature-java-extension` (Java agent), that let flags steer span creation. | |
 | Application | The service's own code, as opposed to the extension that instruments it; it may evaluate its own flags (`weatherUpstreamFailure`; `geocodeUpstreamFailure` in the e2e suite). | |
-| Service | An instrumented process, identified by its OTel resource (`service.name`, `deployment.environment.name`). | |
+| Service | One or more instances with the same `service.name` and `deployment.environment.name` that do the same job. The demo stack runs one instance of each until the agentic loop needs more (OQ-27). | |
 | Flag | An OpenFeature flag served by flagd. Every flag has a key, a type and named variants. | toggle |
 | Variant | One named value of a flag, such as `off` for `otelEnabled`. | |
 | Targeting rule | The flagd JsonLogic expression of a flag that picks a variant from the evaluation context. A flag without one serves its default variant. | flag rule |
@@ -47,3 +47,40 @@ here.
 | Gated flag | In Flagsmith mode, a flag whose Flagsmith switch decides whether its rules reach flagd: switched off, the proxy serves it as in the baseline preset, without targeting (UC-008 BR-014). | |
 | Script beat | One step of the talk script that a demo performs (Demo 1, Demo 2, Demo 3). | |
 | End-to-end suite | The automated tests that run the script beats against the real stack in GitHub Actions (NFR-015). | |
+| Agent | The Pi agent that investigates incidents and proposes adjustments. It acts only through the plugin. | |
+| Plugin | The Pi Roam plugin specified here: receiver, indicators, incidents, requests and the operator's view. | |
+| Connected system | The services, Collector and flagd that one connection covers. | |
+| Instance | One running process of a service, such as a pod, identified by its `service.instance.id`. | |
+| Reflex | A standing targeting rule by which an instance raises its own telemetry. | |
+| Window | The recent raw telemetry the plugin holds in memory. | |
+| Indicator | A value the plugin derives from the window for one service, such as its error rate or telemetry rate. | |
+| Signal | One of the OpenTelemetry signals: metrics, traces, logs. | |
+| Ladder | The order metrics, lean spans, sampling, more spans, attributes and events, logs, in which detail and cost rise. | |
+| Rung | One step of the ladder. | |
+| Lean span | A span that identifies the call (route, status, service) and carries no further detail. | |
+| Map | The lean spans of the connected system together: what calls what and whether it worked. | |
+| Event | A named log record correlated with a span that explains what happened there. Not a span event, whose API OpenTelemetry deprecated. | |
+| Detailed sample | The small share of traces that carry events at all times. | |
+| View | A visual the agent makes from indicators for the question at hand. | |
+| Baseline | The flag definitions as the operator last set them, without adjustments, mitigations or failures. Not the flag preset `00-baseline`. | |
+| Incident | The period in which an indicator of a service is outside its normal range by the detection rules. | |
+| Adjustment | A temporary step down the ladder for a scope, with a reason and an expiry. | |
+| Expiry | The time at which an adjustment stops applying by itself. | |
+| Scope | Where an adjustment applies: all services, one service, one instance, a service with its parent, or one route. | |
+| Personal attribute | An attribute that can identify a person, such as `user.name`. | |
+| Parent service | The service that calls the affected one, taken from the map. | |
+| Root cause | The failing component and the kind of failure behind an incident. | |
+| Mitigation | Switching a mitigation flag so that the application works around the root cause. | |
+| Mitigation flag | A flag of the application that changes its behaviour, such as bypassing the database. | |
+| Limit | A bound on what a writer may change. The flag service enforces it. | |
+| Request | An adjustment beyond the agent's own authority that waits for the operator. | |
+| Failure | A problem the chaos switcher causes in the connected system, such as a slow database connection. | |
+| Failure catalog | The failures the demo can induce, each with its effect and how to undo it. | |
+| Chaos switcher | The component that picks failures at random and switches them on and off. | Chaos monkey, Chaos tool |
+| Failure flag | A flag that switches a genuine defect in a service on. The agent never sees it. | |
+| Bad release | A failure caused by an ordinary feature flag whose new behaviour is broken. The agent can see the flag. | |
+| Flag service | The component that merges the changes of all writers and is flagd's only source. | |
+| Writer | One party that changes flags: operator, agent or chaos switcher. Each has its own key and limits. | |
+| Hiccup | A deviation that ends before an adjustment could take effect, whether or not an incident opened. | |
+| Trap | An adjustment that waits: it applies only while an instance meets its condition, such as an error rate above a value. | |
+| Finding | The agent's stated likely cause of an incident, with the evidence it rests on. | |

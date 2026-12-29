@@ -2,7 +2,7 @@
 
 The demo stack from the talk *OpenFeature as a Control Plane for OpenTelemetry*. [README.md](README.md) says how to run it, [STAGE.md](STAGE.md) how it is shown.
 
-The specification in [docs/spec/](docs/spec/README.md) is the contract. It covers this repository and both extensions (`otelfeature-instrument`, `otelfeature-java-extension`), and follows the [AI Unified Process](https://unifiedprocess.ai/) (AIUP).
+The specification in [docs/spec/](docs/spec/README.md) is the contract. It covers this repository and both extensions (`otelfeature-instrument`, `otelfeature-java-extension`), and follows the [AI Unified Process](https://unifiedprocess.ai/) (AIUP). It also holds the draft for the second talk, the [agentic loop](docs/spec/agentic-loop-vision.md) (UC-010 to UC-019), whose components may live in other repositories.
 
 ## Workflow
 

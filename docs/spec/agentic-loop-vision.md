@@ -1,0 +1,126 @@
+# Vision: Agentic Self-Tuning Telemetry
+
+Inception artifact, derived from the talk's abstract. The second talk of this project, after [OpenFeature as a Control Plane for OpenTelemetry](vision.md), on 16 March 2027. It builds on the same demo stack and both extensions.
+
+## Problem
+
+Most telemetry is configured once and then left alone: too much data while everything is fine, too little when something breaks. OTelFeature made instrumentation changeable at runtime with flags. Somebody still has to notice the problem, know which flag helps, and remember to turn it back.
+
+## Principle: metrics detect, spans map, events explain
+
+The loop follows the signal hierarchy from [Metrics Detect, Spans Map, Events Explain](https://schrottner.at/2026/11/22/metrics-detect-spans-map-events-explain.html). Each rung adds detail and cost, and is needed only when the rung above points there.
+
+| Rung | Job | When |
+|---|---|---|
+| Metrics | Detect: something is wrong, and roughly where | always on, independent of trace sampling |
+| Lean spans | Map: what calls what, and whether it worked. Route, status and service identity stay on, errors too | always on |
+| Sampling | Collect enough affected traces to compare | a small share always, all on demand |
+| More spans | Locate: where in the system the problem begins | on demand |
+| Attributes and events | Explain: the detail of the affected calls | on demand, once located |
+| Logs | The deepest detail, once it is known where to look | on demand, last |
+
+Three consequences shape this system:
+
+- **Wide and shallow, then narrow and deep.** The agent first raises spans for the affected service, or for all services when it cannot tell which. Once the problem is located, it goes deeper in one service, in its parent service, or on one route, and lets go of the rest.
+- **The map stays.** Adjustments add traces and spans and never remove any, so the incident and a normal day compare on the same terms.
+- **Minimum viable context.** The agent gets the smallest set of information first and climbs down one rung at a time. Handing it all telemetry would make it reason over noise.
+
+A small, always-on sample of fully detailed traces gives the detailed rungs a baseline of their own.
+
+## Solution
+
+An autonomous feedback loop:
+
+1. **Observe.** The Collector sends its telemetry to a Pi Roam plugin. The plugin keeps a short window in memory, derives indicators from it and discards the raw data. No telemetry backend is involved.
+2. **Detect.** The plugin opens an incident when a service returns more errors, gets slower or handles fewer requests than normal. This is plain arithmetic, not a model's opinion.
+3. **Locate.** An agent reads metrics and the map, and raises sampling and spans through flagd where it needs a closer look.
+4. **Explain.** It narrows down to one service, its parent or a route, turns on attributes and events there, and names the likely root cause.
+5. **Mitigate.** It proposes a feature flag that works around the cause. The operator approves, the flag flips, and the metrics show whether it helped.
+6. **Return.** Telemetry goes back to the baseline when the incident subsides, and at a fixed expiry in any case.
+
+## Why it can be trusted
+
+- **Scoped:** an adjustment names services and a rung. The wider it is, the shallower it has to be.
+- **Within limits:** the flag service enforces the limits, outside Pi. The agent's instructions are not a safeguard.
+- **Reversible without anyone alive:** each adjustment carries its expiry inside the targeting rule. It ends even if the agent, the plugin or Pi is gone.
+- **A person where it matters:** the agent changes telemetry on its own, but never the behaviour of the application. A mitigation always waits for the operator, and so does an adjustment beyond the agent's authority.
+
+## Stakeholders
+
+| Stakeholder | Need |
+|---|---|
+| Talk audience | See a service break and the loop react live; take away an approach that needs no specific vendor |
+| Operator (Simon on stage) | Watch, ask, approve, and stop the loop at any time |
+| Adopters | Use the loop with their own services that run an OTelFeature extension |
+
+## Goals
+
+1. Break the system live, first in one instance and then for a few users only, and watch the agent locate the problem, explain it, mitigate it with a flag and return to the baseline.
+2. The operator can ask about the running system in plain language and gets answers based on current telemetry.
+3. The agent builds the views the situation needs from the derived indicators.
+4. No observability vendor is needed.
+
+## Later steps, before the talk
+
+- Dash0 on stage, next to the direct export. The loop itself does not depend on it.
+- Flags changed through Flagsmith and shown in its UI.
+
+## Non-goals
+
+- Storing telemetry, or replacing a backend for history and search.
+- Building a general chaos engineering tool. The chaos switcher serves this demo.
+- Building a general flag management product. The flag service holds what this loop needs.
+- Repairing the root cause. A mitigation works around it with a flag that the application already offers.
+- Reducing telemetry below the baseline.
+- Business analytics on telemetry.
+- Running unattended in production.
+
+## Failures are real and random
+
+A chaos switcher picks one or more failures at random and switches them. The agent does not know which, nor that a switcher exists. There are three sources:
+
+- **Connections**, broken from outside with [Toxiproxy](https://github.com/Shopify/toxiproxy): slow, cut or unreachable.
+- **Failure flags** in the services. Each one causes a genuine defect, such as a connection that is never returned or a query on a missing column. None throws an "injected failure" that names itself.
+- **Bad releases**: an ordinary feature flag whose new behaviour is broken. Here the flag is the root cause, and switching it back is the mitigation.
+
+The demo stack makes this interesting without any change: `weather` catches database errors, falls back to the upstream API and still answers 200. The error rate stays flat and only the latency rises. Metrics detect it, the map shows an unusual path, and only an event names the database error that the service swallowed.
+
+The master story of the demo is a bad release that fails for one kind of person: whoever has an umlaut in their name. See [agentic-loop-demo.md](agentic-loop-demo.md).
+
+## Hiccups
+
+A failure of a few seconds is over before the agent can act, and detail that was not switched on cannot be had afterwards. The loop answers this in three steps, and the talk names the rest as a limit:
+
+1. **Notice.** Metrics count each request, so a hiccup leaves a trace in them. The plugin notes it even when no incident opens.
+2. **Set a trap.** When hiccups recur, the agent prepares detail that an instance switches on by itself the next time. That takes 10 to 20 seconds instead of up to a minute, so it helps with longer hiccups only.
+3. **Remember.** What the services do not send, nobody can look up. Keeping the last details in the process and sending them only when a request fails would close the gap, but needs a new ability in the extensions (OQ-28).
+
+A hiccup that happens once stays partly unexplained: that it happened, where and how badly is known, but often not why.
+
+## One flag service in the middle
+
+The agent, the operator and the chaos switcher all change flags. A flag service takes their changes, checks each writer's limits, merges everything and serves the result to flagd as its only source. Pi is not in that path, so the loop's safety does not rest on Pi being up or on the agent behaving well. See [agentic-loop-architecture.md](agentic-loop-architecture.md).
+
+## Relation to the demo stack's control loop
+
+UC-005 raises trace sampling with a standing targeting rule inside each process. It stays as the first, reflex-like reaction. The agent adds what a process cannot know about itself: how it compares with its siblings, where the problem begins, and why. See [agentic-loop-architecture.md](agentic-loop-architecture.md#who-decides-what).
+
+## Decisions
+
+Numbered on from D1 to D6 in [vision.md](vision.md#decisions-taken-in-inception). D5 (the control loop is a targeting rule, no outside script) still holds for UC-005 and stays as the reflex. For this talk an agent acts on top of it.
+
+| ID | Decision |
+|---|---|
+| D7 | The connected system is OTelFeature/poc (Simon, 2026-12-29). |
+| D8 | Telemetry goes from the Collector directly to the plugin, and changes go to flagd. No backend in between; raw data is dropped after use (Simon, 2026-12-29). |
+| D9 | The talk runs online. The agent's model and Dash0 need the network anyway (Simon, 2026-12-29). A recorded run stays as the fallback (UC-016 A2). |
+| D10 | Signals are structured as in [Metrics Detect, Spans Map, Events Explain](https://schrottner.at/2026/11/22/metrics-detect-spans-map-events-explain.html): metrics and lean spans always on, detail on demand (Simon, 2026-12-29). |
+| D11 | Failures are random and of several kinds: Toxiproxy for connections, and several failure flags in the services, switched by a chaos switcher (Simon, 2026-12-29). |
+| D12 | The agent goes from metrics to more spans in all or the affected services, then deeper into a route, a service or its parent with more attributes, and finally mitigates the root cause with a feature flag (Simon, 2026-12-29). |
+| D13 | A flag service in the middle takes all flag changes and feeds flagd (Simon, 2026-12-29). gRPC sync rather than HTTP: see [agentic-loop-architecture.md](agentic-loop-architecture.md#why-grpc-sync). |
+| D14 | The master story is a person whose name contains an umlaut. Sampling changes are part of the loop (Simon, 2026-12-29). See [agentic-loop-demo.md](agentic-loop-demo.md). |
+| D15 | The semantic conventions are used for scopes and for testing (Simon, 2026-12-29). |
+| D16 | The spec is finished and reviewed before any implementation or further experiment (Simon, 2026-12-29). |
+| D17 | The talk builds up in iterations. The first shows one instance only, and Juliano steps in to ask about the others of the service (Simon, 2026-12-29). |
+| D18 | Hiccups are a known problem of the approach and are covered as far as possible: noted, trapped, and named as a limit (raised by Simon, 2026-12-29). |
+| D19 | One spec for the whole project, in OTelFeature/poc. Code may live in other repositories (Simon, 2026-12-29). |

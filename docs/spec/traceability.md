@@ -318,6 +318,54 @@ flowchart LR
 The toolchain PRs (OTelFeature/otelfeature-instrument#21,
 OTelFeature/otelfeature-java-extension#35) are independent of this order.
 
+## Agentic loop: work packages
+
+For [agentic-loop-vision.md](agentic-loop-vision.md). No issue exists yet.
+
+The planned GitHub issues. WP-1 comes first because it fixes the contracts the others build against. After it, the packages of one wave touch separate files and run in parallel, each in its own worktree and session.
+
+| WP | Title | Delivers | Use cases | Needs | Wave |
+|---|---|---|---|---|---|
+| WP-1 | Contracts and test fixtures | The flag service's interface and flag sets, the plugin's kind with state and methods, `detailLevel`, recorded OTLP samples with metrics, spans and events | all | OQ-18, OQ-20 | 1 |
+| WP-2 | Receiver, window and indicators | OTLP in with token, memory bounds, rates and percentiles per instance and service, the map | UC-010, UC-011 | WP-1 | 2 |
+| WP-3 | Flag service | Baseline, writers with keys, merging, expiry, traps, gRPC sync to flagd, change record; taken over and trimmed from JoustMania | UC-013, UC-015 | WP-1, OQ-17 | 2 |
+| WP-5 | Overview | The connection's page: indicators, map, rung, adjustments, record, stop | UC-010, UC-011, UC-015 | WP-1 | 2 |
+| WP-6 | Demo overlay | Compose overlay with flag service, Toxiproxy, Collector export and metric interval; three instances of `weather`; start and reset | UC-010, UC-016 | WP-1, OQ-21 | 2 |
+| WP-7 | Detail gate in the Java extension | `detailLevel` applied to attributes and log records at the source, `service.instance.id` as context key, in OTelFeature/otelfeature-java-extension | UC-013 | WP-1 | 2 |
+| WP-8 | Events, attributes and lean baseline in the demo stack | Both services create events for each call to a dependency, swallowed errors included; opt-in attributes and `user.name`; users with names in the load generator and 5 forecasts per second; the baseline preset; in OTelFeature/poc, spec first there | UC-010, UC-016 | WP-1 | 2 |
+| WP-13 | Detail gate in the Python extension | `detailLevel`, a log pipeline and `service.instance.id` as context key in OTelFeature/otelfeature-instrument | UC-013 | WP-1 | 2 |
+| WP-14 | Mitigation flags in the demo stack | `bypassDatabase`, `cacheOnly`, `forecastWithoutWeather` in both services | UC-018 | WP-1 | 2 |
+| WP-18 | Failure flags and bad releases in the demo stack | `personalForecast` first, then the other genuine defects of the catalog, failure flags kept out of telemetry | UC-016, UC-017 | WP-1 | 2 |
+| WP-4 | Limits | The agent's limits, approval key and loop stop in the flag service | UC-013, UC-014, UC-015 | WP-3 | 3 |
+| WP-9 | Incident detection | Normal range, three indicators, hiccups, incidents opened and closed, agent woken | UC-012, UC-019 | WP-2 | 3 |
+| WP-17 | Chaos switcher | Failure catalog, random and seeded choice, several at once, reveal and undo, Toxiproxy and flag service as its two levers | UC-017 | WP-3, WP-6 | 3 |
+| WP-10 | Agent tools, instructions and requests | Reading rung by rung, adjusting, requests to the operator, findings, views, traps | UC-011 to UC-015, UC-019 | WP-2, WP-4 | 4 |
+| WP-15 | Mitigation in the plugin | Declared flags, switching and undoing, judging the effect from metrics | UC-018 | WP-4, WP-9 | 4 |
+| WP-11 | Journeys end to end | TC-009 and TC-011 automated against the demo stack, TC-010 as a report, conformance check with [Weaver](https://github.com/open-telemetry/weaver) (`registry live-check`) | all | WP-5 to WP-10, WP-13 to WP-15, WP-17, WP-18 | 5 |
+| WP-12 | Rehearsal | Three runs in a row with the real model, limits tuned, fallback recorded | UC-016 | WP-11 | 6 |
+| WP-16 | Follow one route | Subtree marking in both extensions (OTelFeature/poc#129) and the route scope in the plugin | UC-013 | WP-7, WP-13 | after WP-11 |
+
+WP-7 and WP-13 are the schedule risk: each needs a release of its extension before WP-11. Until then the loop runs with the rung `spans`, which today's releases support, so a first complete demo does not wait for them.
+
+Before the talk, each starting with its own use case: Dash0 (FR-045), then Flagsmith (FR-046).
+
+### What has to happen next
+
+1. Simon reviews [agentic-loop-vision.md](agentic-loop-vision.md) and [agentic-loop-demo.md](agentic-loop-demo.md): is this the talk?
+2. Simon answers the open questions OQ-17 to OQ-29 in the [README](README.md#open-questions). OQ-18, OQ-20 and OQ-26 shape the contracts, the others can follow.
+3. The answers go into the spec, and the use cases move from Draft to Approved.
+4. The facts still to confirm are settled at the start of the work package that needs them:
+
+| To confirm | Needed by |
+|---|---|
+| `service.instance.id` can be used as a scope in both languages | WP-7, WP-13 |
+| The error rate can steer spans as well as sampling | WP-7, WP-13 |
+| A raised ratio on a route carries over to the calls below it | WP-3 |
+| The effects in the failure catalog | WP-17, WP-18 |
+| Services keep their flags while the flag service restarts | WP-3 |
+
+5. Work packages become GitHub issues, then implementation starts.
+
 ## Requirements without a use case
 
 | Requirement | Why |
