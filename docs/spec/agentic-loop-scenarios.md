@@ -1,6 +1,6 @@
 # Error scenarios for the demo
 
-**For discussion between Simon and Juliano. Nothing here is agreed yet.** The talk has room for two scenarios and one spare. The [demo plan](agentic-loop-demo.md) shows how they fit into the talk.
+**For discussion between Simon and Juliano. Nothing here is agreed yet.** The talk has 20 minutes in total, with room for two scenarios: about 4 minutes for the first and 5 for the second. A spare is for the questions afterwards. The [demo plan](agentic-loop-demo.md) shows how they fit into the talk.
 
 ## Overview
 
@@ -65,7 +65,7 @@ Jörg is an invented user. He stands for everybody whose name contains a charact
 
 ## Questions for the discussion
 
-1. Are S1 and S2 the right two? Is one of them enough?
+1. Are S1 and S2 the right two? With 20 minutes in total, is one of them enough?
 2. Which spare: S3, S4, or a random failure that neither of us knows?
 3. S2: may the agent see user names after approval, or is that the wrong signal for this audience?
 4. Which scenario from practice is missing?

@@ -1,6 +1,6 @@
 # Demo plan
 
-What the audience sees, and which use cases it takes. The talk has 30 minutes, the demo at most 14. Times are targets for rehearsal.
+What the audience sees, and which use cases it takes. The talk fills 20 minutes in total, a short recap of the first talk included. The demo gets 11 of them. Times are targets for rehearsal.
 
 ## Master story: Jörg gets no forecast
 
@@ -67,18 +67,34 @@ A good place for it is between parts 2 and 3. Juliano: "With good conventions, c
 
 ## Running order
 
-| Part | Failure | Use cases | Minutes |
+| Minute | Part | Content | Demo |
 |---|---|---|---|
-| 0. Quiet: metrics, a thin map, sampling at 0.1 | none | UC-011 | 1 |
-| 1. One instance | sick instance | UC-017 | 2 |
-| 2. The whole service | the same, still active | UC-012, UC-013 | 3 |
-| 3. Jörg | `personalForecast` | UC-012, UC-013, UC-014, UC-015, UC-018 | 6 |
-| 4. Who is in control | none | UC-013, UC-015 | 2 |
-| Spare: a random failure, revealed at the end | random | UC-012, UC-017 | 4 |
+| 0 to 1 | Opening | Telemetry is configured once: too much on a quiet day, too little on a bad one | - |
+| 1 to 3 | Recap: what we did last time | See below. Ends on the running stack, quiet, with sampling at 0.1 | on screen |
+| 3 to 5 | The idea | Metrics detect, spans map, events explain. Who turns the detail up? An agent | - |
+| 5 to 7 | 1. One pod | S1: the sick pod raises its own sampling. "What about the others?" | live |
+| 7 to 9 | 2. The whole service | The agent compares the three pods and looks closer at one | live |
+| 9 to 10 | Discussion | Is a plain rule engine enough? | - |
+| 10 to 15 | 3. The user with an umlaut | S2: the whole loop, with both approvals | live |
+| 15 to 17 | 4. Who is in control | The agent is stopped, and telemetry returns by itself. Limits and record | live |
+| 17 to 19 | Trade-offs | Hiccups we miss, what the agent costs, where it is wrong, when not to use one | - |
+| 19 to 20 | Close | What to take home, link to the repository | - |
 
-The spare part is for a longer slot, a workshop or the questions afterwards. If time runs short, part 2 gets shorter. Part 4 stays, because it answers the abstract's question about trust.
+### Recap: what we did last time
 
-What parts 1 and 2 need: three instances of `weather`, a sick instance whose own error rate is clearly above 5 % with at least 10 requests in 10 seconds, and the overview showing instances side by side. In part 1 the agent stays switched off, so that the audience sees the rule alone.
+Two minutes, for people who did not see the first talk. One sentence each:
+
+1. OpenFeature flags decide at runtime which spans a service creates, without a redeploy.
+2. One flag turned tracing off, another kept only the calls between services.
+3. Rules used the names of the OpenTelemetry semantic conventions, down to sampling that follows the error rate.
+4. What was missing: somebody still had to write each rule and flip each flag. That is where this talk begins.
+
+### Keeping to the time
+
+- **The agent's thinking time is the risk.** Part 3 has 5 minutes, and the agent needs several turns. While it works, the speakers talk about what it does. Each part has a recording to switch to (UC-016 A1).
+- **If time runs short**, the discussion at minute 9 goes first, then part 2 is told instead of shown. Parts 3 and 4 stay.
+- **A spare scenario does not fit into the 20 minutes.** It is for the questions afterwards.
+- **What parts 1 and 2 need:** three instances of `weather`, and a sick one that clearly fails. The agent is switched on after part 1, so that the audience sees the rule alone first.
 
 ## Scenarios
 
