@@ -71,4 +71,5 @@ Jörg is an invented user. He stands for everybody whose name contains a charact
 4. The agent switches a bad flag back without asking. Is that the message we want, and are the limits clear enough: only flags seen on failing requests, only back to the default?
 5. Which scenario from practice is missing?
 6. Juliano: can Dash0's AI find the cause from the narrowed-down data, and could it call our flag service? If so, we could ask it the same question as our agent, once with the quiet telemetry and once with the raised one, to show what the detail is worth. An extra, not the main path.
-7. Is a plain rule engine enough for S1, S4 and S5? See the [discussion point](agentic-loop-demo.md#discussion-point-is-a-plain-rule-engine-enough).
+7. Juliano: how does this fit with Telemetry Policy? Is our reading in the [discussion point](agentic-loop-demo.md#discussion-point-why-not-opamp) right, and do we want it in the talk?
+8. Is a plain rule engine enough for S1, S4 and S5? See the [discussion point](agentic-loop-demo.md#discussion-point-is-a-plain-rule-engine-enough).

@@ -81,7 +81,17 @@ A good place for it is between parts 2 and 3. Juliano: "With good conventions, c
 
 OpAMP manages agents from a distance, most often Collectors. Where it controls a Collector, the filtering happens there: each service still creates and sends everything, all the time. **With flags the decision is made at the source**, before a span or event exists. What nobody needs is never created and never sent.
 
-**Do not say that OpAMP can only filter in the Collector.** OpenTelemetry's Java contrib repository has an incubating module, [dynamic-control](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/dynamic-control), that receives a new sampling rate over OpAMP inside the service. It builds on the proposed [Telemetry Policy](https://github.com/open-telemetry/opentelemetry-specification/pull/4738). Somebody in the audience may work on it.
+**Do not say that OpAMP can only filter in the Collector.** OpenTelemetry's Java contrib repository has an incubating module, [dynamic-control](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/dynamic-control), that receives a new sampling rate over OpAMP inside the service. Somebody in the audience may work on it.
+
+**Where it stands** (December 2026, from its [tracking issue](https://github.com/open-telemetry/opentelemetry-java-contrib/issues/2416)): the sampling rate can be changed at runtime. The log level, switching off single instrumentations and switching off whole signals are planned and not done. It is Java only.
+
+**The idea behind it is broader.** It implements [Telemetry Policy](https://github.com/open-telemetry/opentelemetry-specification/pull/4738), a concept OpenTelemetry accepted in June 2026: small independent rules for telemetry that work the same in an SDK and in a Collector. It matches telemetry by its attributes, as our rules do. Three differences, as we read it. **To be checked by Juliano before anybody says them on stage:**
+
+- **Turning up for a while.** When several policies match, the most restrictive one wins. That suits saving cost. Our loop needs the opposite: more detail, for a short time.
+- **The application.** A policy cannot switch off the feature that causes the problem.
+- **Deciding.** It says how a rule is applied, not who notices the problem and writes the rule.
+
+So it is a relative, not a rival. For the telemetry part, an agent could write policies instead of flags. This may be a better topic for the talk than OpAMP: flags show today what policies could do in each SDK tomorrow.
 
 | | OpAMP | Feature flags |
 |---|---|---|
