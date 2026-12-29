@@ -328,7 +328,7 @@ The planned GitHub issues. WP-1 comes first because it fixes the contracts the o
 |---|---|---|---|---|---|
 | WP-1 | Contracts and test fixtures | The flag service's interface and flag sets, the plugin's kind with state and methods, `detailLevel`, recorded OTLP samples with metrics, spans and events | all | OQ-18, OQ-20 | 1 |
 | WP-2 | Receiver, window and indicators | OTLP in with token, memory bounds, rates and percentiles per instance and service, the map | UC-010, UC-011 | WP-1 | 2 |
-| WP-3 | Flag service | Baseline, writers with keys, merging, expiry, traps, gRPC sync to flagd, change record; taken over and trimmed from JoustMania | UC-013, UC-015 | WP-1, OQ-17 | 2 |
+| WP-3 | Flag service | Baseline, writers with keys, merging, expiry, traps, gRPC sync to flagd, change record | UC-013, UC-015 | WP-1, OQ-17 | 2 |
 | WP-5 | Overview | The connection's page: indicators, map, rung, adjustments, record, stop | UC-010, UC-011, UC-015 | WP-1 | 2 |
 | WP-6 | Demo overlay | Compose overlay with flag service, Toxiproxy, Collector export and metric interval; three instances of `weather`; start and reset | UC-010, UC-016 | WP-1, OQ-21 | 2 |
 | WP-7 | Detail gate in the Java extension | `detailLevel` applied to attributes and log records at the source, `service.instance.id` as context key, in OTelFeature/otelfeature-java-extension | UC-013 | WP-1 | 2 |

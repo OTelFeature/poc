@@ -31,8 +31,6 @@ flowchart LR
 | Toxiproxy, flagd, Collector | Unmodified | released images |
 | Services, extensions | Detail gate, events, mitigation and failure flags | OTelFeature repositories |
 
-The flag service starts from the one in [orange-case/JoustMania](https://github.com/orange-case/JoustMania) (`services/flag-service`, MIT): its sync server, baseline loader, registry and HTTP interface fit. Its game and player scopes do not, and are left out. Its Flagsmith link is the starting point for FR-046.
-
 ## Who decides what
 
 Not each reaction needs a flag change, and not each needs an agent. A targeting rule can already react inside a process: the extensions put the process's own error rate into the evaluation context. That is quick and works without Pi, but the process sees only itself.
@@ -51,7 +49,7 @@ So the reflex stays in the baseline, and the agent works on top of it.
 
 ## Why gRPC sync
 
-flagd can read a source over HTTP or gRPC. Over gRPC the flag service pushes a change when it happens. Over HTTP flagd asks at an interval, which adds up to that interval to each flip. JoustMania runs the gRPC variant with stock flagd.
+flagd can read a source over HTTP or gRPC. Over gRPC the flag service pushes a change when it happens. Over HTTP flagd asks at an interval, which adds up to that interval to each flip.
 
 ## When something stops
 
@@ -63,7 +61,7 @@ flagd can read a source over HTTP or gRPC. Over gRPC the flag service pushes a c
 | flagd | The services keep the last configuration. |
 | Chaos switcher | Active failures stay until the operator resets the demo. |
 
-The row on the flag service is taken from JoustMania's design and from the measurement with an unreachable HTTP source. WP-3 confirms it.
+The row on the flag service is not measured yet. What was measured is that flagd does not start while an HTTP source is unreachable. WP-3 confirms the row for gRPC.
 
 ## Evidence
 
