@@ -13,6 +13,13 @@ the backlog is out of date.
 sampling. Metrics and logs gating is out of scope (OTelFeature/poc#11, closed as not planned).
 The noisy-demo workload (OTelFeature/poc#23) is deferred (P2).
 
+**Two talks, one spec.** The project's second talk, *Agentic Self-Tuning Telemetry with
+OpenTelemetry and OpenFeature* (16 March 2027), builds on the same demo stack and
+extensions. Its spec is part of these catalogs: start with
+[agentic-loop-vision.md](agentic-loop-vision.md). It is a draft, and nothing of it is
+implemented. It describes what is added to the demo stack, covers UC-010 to UC-019 and also adds events and logs, which the first
+talk leaves out.
+
 ## Process: AI Unified Process (AIUP)
 
 These documents follow the [AI Unified Process](https://unifiedprocess.ai/)
@@ -52,6 +59,8 @@ The core ideas, as they apply here:
 | Construction | [use_cases/](use_cases) | One spec per use case, `UC-XXX-name.md` |
 | Construction | [test_cases/](test_cases) | End-to-end journeys with acceptance checks, `TC-XXX-name.md` |
 | Construction | [ratio-parity.md](ratio-parity.md) | Why Java and Python can disagree at the same `traceSampleRatio`, and the `fractional` fix (UC-004 BR-008) |
+| Inception | [agentic-loop-vision.md](agentic-loop-vision.md), [agentic-loop-demo.md](agentic-loop-demo.md), [agentic-loop-scenarios.md](agentic-loop-scenarios.md) | The second talk, *Agentic Self-Tuning Telemetry*: problem, principle, goals, decisions D7 onwards, and what is shown on stage |
+| Elaboration | [agentic-loop-architecture.md](agentic-loop-architecture.md) | Components of the loop, who decides what, what happens when something stops, measured evidence |
 | All | [traceability.md](traceability.md) | Script beat ↔ requirement ↔ use case ↔ test case ↔ issue |
 
 Use cases:
@@ -67,6 +76,16 @@ Use cases:
 | [UC-007](use_cases/UC-007-see-flag-evaluations-in-trace.md) | See flag evaluations in the trace | Demo 3 "flag explains itself" (OQ-9) |
 | [UC-008](use_cases/UC-008-run-demo-on-stage.md) | Run the demo on stage | all |
 | [UC-009](use_cases/UC-009-try-demo-from-public-repo.md) | Try the demo from the public repository | CTA |
+| [UC-010](use_cases/UC-010-start-the-agentic-loop.md) | Start the agentic loop | agentic loop: set-up |
+| [UC-011](use_cases/UC-011-observe-the-running-system.md) | Observe the running system | agentic loop: Quiet; all parts |
+| [UC-012](use_cases/UC-012-investigate-a-failing-service.md) | Investigate a failing service | agentic loop: The whole service; Jörg |
+| [UC-013](use_cases/UC-013-adjust-instrumentation.md) | Adjust instrumentation | agentic loop: The whole service; Jörg |
+| [UC-014](use_cases/UC-014-decide-on-a-request.md) | Decide on a request | agentic loop: Jörg: the user's name, the mitigation |
+| [UC-015](use_cases/UC-015-return-to-the-baseline.md) | Return to the baseline | agentic loop: all parts; Who is in control |
+| [UC-016](use_cases/UC-016-run-the-agentic-demo-on-stage.md) | Run the agentic demo on stage | agentic loop: all |
+| [UC-017](use_cases/UC-017-cause-a-failure.md) | Cause a failure | agentic loop: One instance; spare part |
+| [UC-018](use_cases/UC-018-mitigate-a-failure.md) | Mitigate a failure | agentic loop: Jörg: switching the release back |
+| [UC-019](use_cases/UC-019-catch-a-hiccup.md) | Catch a hiccup | agentic loop: none (in reserve for questions) |
 
 ## Where this deviates from AIUP, and why
 
@@ -339,6 +358,21 @@ row so references stay valid.
 | OQ-14 | How does the Demo 3 incident end, and is its margin wide enough? (a) Going back to `03a-weather-boost` removes the fault *and* the error-rate rule, so `weather` returns to 0.5 at once: the loop never visibly lets go (UC-005 A6). A preset with the rule kept and the fault off would show the release one or two intervals later (UC-005 steps 6 to 8). (b) On the stage load the error rate is about 9% (only `POST /weather` fails; health checks count), so in about one 10 s interval in seven it stays under 5% and `weather` dips back to 0.5; an incident share of 0.5, a lower `HEALTHCHECK_RATE` or a lower threshold would widen it. Raised in PR OTelFeature/poc#56 (there as OQ-11); 0.5 set in PR OTelFeature/poc#68. | **Resolved (Simon, 2026-10-16):** (a) the incident ends by going back to `03a-weather-boost`, an immediate return (entity model, FLAG_PRESET). (b) The incident share is 0.5 instead of 0.3: an error rate of about 14%, with an interval not above 5% about 1% of the time (UC-006 BR-003). | Speakers | UC-005, UC-006, UC-008 BR-006, TC-005 |
 | OQ-15 | Is ±10% per metric (NFR-011, UC-003 BR-003) the right reproducibility rule? It holds for absolute per-run values, but not for small differences: the decision cost and a CPU around 1% of a core move by more than 10% between identical runs. Proposal: ±10% on the per-run values plus an absolute floor (for example ±0.2% of one core), and N repeated runs reported as mean ± sd. Raised by the review of the `make bench` harness (OTelFeature/poc#27). | **Answered (Simon, 2026-10-16): soften the rule.** Spans and bytes keep ±10% (identically configured runs agreed within about 2-4%). CPU counts as differing only beyond the run-to-run noise, the largest CPU difference among `geocode`'s identically configured runs in the report (at stage load about 2% of one core, at 10× about 1.4%). Memory is reported as a mean and not compared: identical runs varied 3-8% at stage load and 10-20% at 10× load (NFR-011, UC-003 BR-003) | Simon | NFR-011, UC-003 BR-003, TC-003 |
 | OQ-16 | Does Flagsmith mode (FR-027, UC-008 A4) go on stage, or stay a proof of concept? It needs network on stage, against BR-001 (offline by default) and FR-018; the file mode would stay the fallback. CI checks it against a stub of Flagsmith Cloud only, so the Flagsmith CLI's writes against Cloud, the real-time stream and the 2 s bound there (UC-008 BR-012) are still to be rehearsed. | **Open** | Simon, after a rehearsal against Flagsmith Cloud | FR-027, UC-008 A4, BR-012, BR-013, TC-008 |
+| OQ-17 | Is the flag service written for this project, or built on an existing one? | **Open.** Recommendation: Written for this project and kept small: merge, limits, expiry and gRPC sync. Existing code can be reused where its licence allows it. | Simon | agentic loop |
+| OQ-18 | Are the [limits](entity_model.md#limits) right? Wide when shallow, deep when narrow. | **Open.** Recommendation: Start with them, tune in rehearsal. | Simon | agentic loop |
+| OQ-19 | May the agent also reduce telemetry below the baseline? | **Open.** Recommendation: No. It only steps down the ladder and returns. | Simon | agentic loop |
+| OQ-20 | How are attributes, events and logs gated at the source? Neither extension does it today, and the Python one has no log pipeline. | **Open.** Recommendation: One new flag `detailLevel` in both extensions, Java first. More spans need no new flag. | Simon | agentic loop |
+| OQ-21 | Is the loop on by default? | **Open.** Recommendation: No. It is a compose overlay, like Dash0 and Flagsmith mode, so the first talk's demo stays runnable as it is. | Simon | agentic loop |
+| OQ-22 | Does the database client span stay on the map? The demo stack's Demo 3 drops it as noise. | **Open.** Recommendation: Yes. It is an I/O call and shows where the failure begins; its detail goes into the event. | Simon | agentic loop |
+| OQ-23 | Is a random failure part of the slot, or a spare? | **Open.** Recommendation: Spare. The two chosen failures tell the story, and the random one proves it is no script when somebody asks. | Simon | agentic loop |
+| OQ-24 | Is following one route part of the talk? It needs OTelFeature/poc#129 in both extensions. | **Open.** Recommendation: Build it last. Service and parent tell the same story, and the demo stack has only one or two routes per service. | Simon | agentic loop |
+| OQ-25 | May the agent mitigate without asking? | **Answered (Simon, 2026-12-29):** yes, for a flag it saw on failing requests, back to its default (D21, UC-018 BR-001). A workaround still needs the operator. | Simon | agentic loop |
+| OQ-26 | May the agent see `user.name` at all, or only a derived property such as "contains characters outside ASCII"? | **Open.** Recommendation: The name, after approval. It makes the question of trust concrete, and the derived property assumes that somebody already knew the cause. The names in the demo are invented. | Simon | agentic loop |
+| OQ-27 | Can the stage laptop run three instances of `weather`? D17 needs them, and each is a Java process. | **Open.** Recommendation: Measure it in WP-6. If it is too much, use three of `geocode`, which is Python. | Simon | agentic loop |
+| OQ-28 | Do the extensions get a memory: keep the details of each request until it ends, and send them only when it failed or was slow (FR-069)? It is the only real answer to a single hiccup, and it costs memory and CPU in the service all the time. | **Open.** Recommendation: Not for the talk. Name it as the next step, and open an issue in OTelFeature/poc for the idea. | Simon | agentic loop |
+| OQ-29 | Which agent runs the loop? | **Open.** Recommendation: The observer offers its tools over MCP, so that adopters can use the agent they have. The speakers choose one for the stage. The spec depends on none. | Simon | agentic loop |
+| OQ-30 | Which error scenarios are shown on stage? See [agentic-loop-scenarios.md](agentic-loop-scenarios.md). | **Open.** Recommendation: S1 and S2, with S3 as the spare. | Simon and Juliano | agentic loop |
+| OQ-31 | `user.name` reaches Dash0 as well once it is approved, because it is on the spans. Is that acceptable? | **Open.** Recommendation: Yes for the demo, because the names are invented. The talk mentions it: approving an attribute means approving it for each place the telemetry goes. | Simon and Juliano | agentic loop |
 
 ## Validation
 

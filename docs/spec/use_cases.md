@@ -52,3 +52,62 @@ flowchart LR
 
 On stage, Simon and Juliano are the Operator and run the use cases through
 flag presets (UC-008). There is no separate Speaker actor (Simon, 2026-10-16).
+
+## Agentic loop
+
+The agent is an actor outside the system boundary on purpose: what it asks for is input to be checked, first by the observer and finally by the flag service.
+
+```mermaid
+flowchart LR
+    operator["👤 Operator"]
+    agent["🤖 Agent"]
+    collector["⚙️ Collector"]
+    fs["⚙️ Flag service"]
+    chaos["⚙️ Chaos switcher"]
+
+    subgraph loop["Demo stack with the agentic loop"]
+        UC010(["UC-010<br/>Start the agentic loop"])
+        UC011(["UC-011<br/>Observe the running system"])
+        UC012(["UC-012<br/>Investigate a failing service"])
+        UC013(["UC-013<br/>Adjust instrumentation"])
+        UC014(["UC-014<br/>Decide on a request"])
+        UC015(["UC-015<br/>Return to the baseline"])
+        UC016(["UC-016<br/>Run the agentic demo on stage"])
+        UC017(["UC-017<br/>Cause a failure"])
+        UC018(["UC-018<br/>Mitigate a failure"])
+        UC019(["UC-019<br/>Catch a hiccup"])
+    end
+
+    operator --> UC010
+    operator --> UC011
+    agent --> UC012
+    agent --> UC013
+    operator --> UC014
+    agent --> UC015
+    agent --> UC018
+    agent --> UC019
+    UC019 --> fs
+    operator --> UC015
+    operator --> UC016
+    operator --> UC017
+
+    UC010 --> collector
+    UC010 --> fs
+    UC011 --> agent
+    UC012 --> collector
+    UC013 --> fs
+    UC014 --> agent
+    UC015 --> fs
+    UC017 --> chaos
+    UC018 --> fs
+    operator --> UC018
+
+    UC012 -. include .-> UC013
+    UC014 -. extend .-> UC013
+    UC012 -. include .-> UC015
+    UC019 -. include .-> UC013
+    UC018 -. extend .-> UC012
+    UC018 -. include .-> UC014
+    UC016 -. include .-> UC012
+    UC016 -. include .-> UC017
+```

@@ -27,6 +27,18 @@ erDiagram
     ENFORCEMENT_POINT ||--o{ SPAN_DECISION : "makes"
     SPAN_DECISION }o--|| EVALUATION_CONTEXT : "is evaluated with"
     SPAN_DECISION }o--|| TELEMETRY_POLICY : "applies"
+    LOOP ||--|{ SERVICE : "observes"
+    SERVICE ||--|{ INSTANCE : "runs as"
+    INSTANCE ||--o{ HICCUP : "shows"
+    INSTANCE ||--o{ INDICATOR : "is described by"
+    SERVICE ||--o{ INCIDENT : "suffers"
+    INCIDENT ||--o{ ADJUSTMENT : "motivates"
+    SERVICE }|--o{ ADJUSTMENT : "is raised by"
+    ADJUSTMENT ||--o| REQUEST : "may need"
+    FINDING ||--o{ MITIGATION : "justifies"
+    MITIGATION ||--|| REQUEST : "needs"
+    FAILURE }o--o{ INCIDENT : "causes"
+    INCIDENT ||--o{ FINDING : "is explained by"
 ```
 
 ### FLAG
@@ -116,7 +128,7 @@ floors (C-011) cap every field: a flag can only reduce telemetry.
 
 ### SERVICE
 
-An instrumented process, identified by its OTel resource.
+One or more instances of an instrumented application, identified by their OTel resource. Each instance is one INSTANCE.
 
 | Attribute | Description | Data Type | Length/Precision | Validation Rules |
 |---|---|---|---|---|
@@ -202,6 +214,115 @@ The outcome for one span start.
 | isRoot | Span has no valid parent, **or** it is an incoming request span (`SERVER`/`CONSUMER`) whose parent is remote | Boolean | 1 | Not Null |
 
 Nothing about the decision is written onto the span (FR-014).
+
+### LOOP
+
+The agentic loop of the running demo stack. There is one.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| enabled | Whether the agent may adjust; false after the operator stopped the loop | Boolean | 1 | Not Null |
+
+### INSTANCE
+
+One running process of a service.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| instanceId | `service.instance.id` | String | 200 | Not Null, Unique |
+| version | `service.version` | String | 50 | Optional |
+| lastSeen | When its telemetry last arrived | DateTime | - | Not Null |
+
+### INDICATOR
+
+One derived value for an instance over 10 seconds. The value for a service is computed from the requests of all its instances, never as an average of their rates.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| kind | What is measured | String | 20 | Not Null, Values: requestRate, errorRate, latencyP95, telemetryRate |
+| value | The value | Decimal | 12,4 | Not Null, Min: 0 |
+| periodEnd | End of the 10 seconds | DateTime | - | Not Null |
+
+### INCIDENT
+
+A period in which a service behaves outside its normal range.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| openedAt | When it was detected | DateTime | - | Not Null |
+| subsidedAt | When all indicators had been normal long enough | DateTime | - | Optional |
+| indicator | The indicator that opened it | String | 20 | Not Null, Values: requestRate, errorRate, latencyP95 |
+| peak | The value furthest from normal | Decimal | 12,4 | Not Null, Min: 0 |
+
+### HICCUP
+
+A deviation that ended before an adjustment could take effect.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| at | When it was seen | DateTime | - | Not Null |
+| indicator | What deviated | String | 20 | Not Null, Values: requestRate, errorRate, latencyP95 |
+| size | The value furthest from normal | Decimal | 12,4 | Not Null, Min: 0 |
+| failedRequests | How many requests failed | Integer | 10 | Not Null, Min: 0 |
+
+### ADJUSTMENT
+
+A temporary step down the ladder for a scope.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| rung | How far down the ladder | String | 20 | Not Null, Values: sampling, spans, details, logs |
+| scope | Where it applies | String | 20 | Not Null, Values: all, service, instance, serviceAndParent, route |
+| route | The route, for that scope only | String | 200 | Optional |
+| reason | Why, in the agent's words | String | 500 | Not Null |
+| condition | For a trap: what an instance has to meet | String | 200 | Optional |
+| startsAt | When it was written | DateTime | - | Not Null |
+| expiresAt | When it ends by itself | DateTime | - | Not Null |
+| state | Where it stands | String | 20 | Not Null, Values: active, waiting, removed, replaced, expired, refused |
+
+### REQUEST
+
+An adjustment or a mitigation that waits for the operator.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| exceeds | The limit that made it a request; empty for a mitigation | String | 50 | Optional |
+| answer | The operator's answer | String | 10 | Optional, Values: approved, declined, lapsed |
+
+### MITIGATION
+
+A flag switched to end a failure: a flag switched back by the agent, or a mitigation flag approved by the operator.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| flagKey | The mitigation flag | String | 100 | Not Null |
+| variant | The variant it serves while active | String | 50 | Not Null |
+| appliedAt | When it was switched | DateTime | - | Not Null |
+| effect | What the indicators showed afterwards | String | 20 | Not Null, Values: pending, helped, noEffect, worse |
+| endedAt | When it was undone | DateTime | - | Optional |
+
+### FAILURE
+
+A problem in the demo stack. The chaos switcher knows it, and the observer learns it only when the operator reveals it.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| kind | Entry of the [failure catalog](#failure-catalog) | String | 50 | Not Null |
+| source | How it is caused | String | 20 | Not Null, Values: connection, failureFlag, badRelease |
+| startedAt | When it was induced | DateTime | - | Not Null |
+| endedAt | When it was undone | DateTime | - | Optional |
+| seed | Makes a random choice repeatable in rehearsal | Integer | 10 | Not Null |
+
+### FINDING
+
+What the agent concludes about an incident.
+
+| Attribute | Description | Data Type | Length/Precision | Validation Rules |
+|---|---|---|---|---|
+| cause | The likely cause, or that none was found | String | 1000 | Not Null |
+| evidence | The indicators, spans and events it rests on | String | 10000 | Not Null |
+| rung | The deepest rung that was needed | String | 20 | Not Null, Values: metrics, lean, sampling, spans, details, logs |
+| neededAdjustment | Whether the evidence was visible only because of an adjustment | Boolean | 1 | Not Null |
 
 ## Reference data
 
@@ -610,3 +731,135 @@ names its tier first.
 bootstrap would give central configuration without a redeploy per service,
 though not without a restart. It is a different product line, and this
 project does not pursue it.
+
+## Reference data: agentic loop
+
+From [agentic-loop-vision.md](agentic-loop-vision.md). Nothing in this section is built yet, except where it says so.
+
+### Ladder
+
+| Rung | What the agent reads | Flags | Exists today |
+|---|---|---|---|
+| Metrics | indicators | always on | yes |
+| Lean spans | affected calls, routes, status, the map | always on | yes |
+| `sampling` | enough affected traces | `traceSampleRatio` = 1.0 | yes, see [Evidence](agentic-loop-architecture.md#evidence) |
+| `spans` | internal and suppressed spans | `telemetryLevel` = `FULL`, `recordSpan` = `true` | yes, see [Evidence](agentic-loop-architecture.md#evidence) |
+| `details` | more attributes on the spans, and their events | `detailLevel` = `details` (name proposed) | no, OQ-20 |
+| `logs` | log records of the affected traces | `detailLevel` = `logs` | no, OQ-20 |
+
+Each rung includes the ones before it. Which attributes are lean and which are detail follows the requirement levels of the semantic conventions: required and recommended ones stay on, opt-in ones step up. In the registry v1.46.0 the opt-in ones include HTTP headers and body sizes. Personal attributes such as `user.name` are detail in any case, and each needs the operator's approval.
+
+### Scope
+
+An adjustment is one condition placed before the baseline's own rule in each flag of its rung: the scope matches **and** `$flagd.timestamp` is before the expiry. When the condition ends, the baseline applies again.
+
+| Scope | Condition | Exists today |
+|---|---|---|
+| all services | none besides the expiry | yes |
+| one service | `service.name` is the service | yes |
+| one instance | `service.instance.id` is the instance | to confirm: the demo stack sets the attribute, but the extensions' documented context keys do not list it |
+| service and parent | `service.name` is one of the two | yes |
+| one route, rung `sampling` | `url.path` of the trace's first span | to confirm: the ratio is decided there and the calls below follow it |
+| one route, deeper rungs | the request entered through the route | no: `url.path` is known on the entry span only, not on the calls below it. OTelFeature/poc#129 passes the mark down |
+| any other attribute of the semantic conventions | known when the span starts, such as `service.version` or `db.system.name` | as far as the extensions offer it as a context key |
+
+### Writers
+
+Flags are grouped in flag sets. A writer's key opens its own sets only.
+
+| Writer | May change | May read | Condition |
+|---|---|---|---|
+| Operator | everything, and the baseline | everything | - |
+| Agent | the [ladder](#ladder) flags | telemetry and application sets | within the agent's limits; each change has an expiry |
+| Agent, switching back | a flag of the services that was evaluated on failing requests, to its default value only | telemetry and application sets | see [Limits](#limits) |
+| Agent with the operator's approval | the same with wider limits; mitigation flags | telemetry and application sets | the operator's approval is a separate key the agent never holds |
+| Chaos switcher | failure flags and bad releases | the same | none in the telemetry set |
+
+**Merging.** The configuration for flagd is the baseline with each active change placed in front of the flag's own rule. Each flag of the baseline is in it at all times. Removing a change restores the flag, never deletes it.
+
+### Trap
+
+A trap adds a condition to the adjustment that each instance checks by itself: its own error rate, `otelfeature.http.server.error_rate`, is above a value. It costs nothing while it waits.
+
+Two gaps remain. The extension computes the error rate over 10 seconds, so a trap acts 10 to 20 seconds after a hiccup begins. It catches hiccups that last longer than that, which the agent alone would miss because it needs up to a minute. Shorter ones slip through. And it reacts to errors, not to slowness, because no latency is among the context keys.
+
+### Mitigation flags
+
+*Proposed first set. None exists in the demo stack yet.*
+
+| Flag | Effect | Works around |
+|---|---|---|
+| `bypassDatabase` | services ask the upstream API without trying the database | database slow, unreachable or rejecting queries |
+| `cacheOnly` | services answer from the database and never call the upstream API; unknown places get a clear error at once | upstream slow or unreachable |
+| `forecastWithoutWeather` | `geocode` answers `/forecast` with coordinates only | `weather` frozen |
+
+### Baseline
+
+| Aspect | Value | Flag |
+|---|---|---|
+| Metrics | every request | - |
+| Traces | 1 in 10 | `traceSampleRatio` = 0.1 |
+| Reflex | all traces of an instance whose own error rate is above 5 % | `traceSampleRatio` rule on `otelfeature.http.server.error_rate` |
+| Spans of a recorded trace | the I/O boundary | `telemetryLevel` = `IO` |
+| Attributes, events and logs beyond that | off | `detailLevel` = `lean` |
+| Detailed sample | 5 % of traces, chosen by trace id (*proposed*) | `detailLevel` rule |
+
+The ratio is decided when a trace starts, before anyone knows whether it will fail. Failing traces are therefore as rare in the sample as the others, and raising the ratio is the agent's first lever.
+
+### Limits
+
+*Proposed (OQ-18).* The rule behind them: wide is allowed when shallow, deep is allowed when narrow.
+
+| Limit | Agent alone | With the operator's approval | Never |
+|---|---|---|---|
+| Flags | those of the [ladder](#ladder); switching back a flag seen on failing requests | [mitigation flags](#mitigation-flags) | all others, among them `otelEnabled` |
+| Switching back | to the default value, one flag at a time, undone when it does not help | - | to any other value |
+| Rung `sampling` | all services, 5 minutes | 30 minutes | no expiry |
+| Rung `spans` | all services, 2 minutes; one instance, one service or service and parent, 5 minutes | all services, 30 minutes | no expiry |
+| Rung `details` | one instance, one service, service and parent, or one route, 5 minutes | all services, 30 minutes | no expiry |
+| Rung `logs` | one service or one route, 5 minutes, after `details` did not explain it | wider, longer or sooner, 30 minutes | no expiry |
+| Personal attributes | none | one attribute on one route, 5 minutes | in a finding, a record or a view as single values |
+| Trap | rungs `sampling` to `details`, one instance or service, waiting for 30 minutes | 24 hours | no expiry |
+| Active adjustments | 1; it covers its rung and those above, and a narrower one replaces a wider one; plus 1 trap | - | - |
+| Extensions per incident | 1 | each further one | - |
+| Telemetry rate (spans and log records) | 10 times the rate before the incident | 50 times | - |
+| Direction | down the ladder, or return to the baseline | the same | below the baseline |
+
+### Detection
+
+*Proposed, to be tuned with the failure catalog.* Periods are 10 seconds long. *Normal* is the service's median over the last 5 minutes without an incident.
+
+| Indicator | Opens an incident after two consecutive periods with |
+|---|---|
+| Error rate | more than 5 % errors among at least 10 requests |
+| New errors | at least 5 errors on one route within 60 seconds, where normal is none (this one needs no second period) |
+| Latency | a 95th percentile above 3 times normal and above 200 ms |
+| Uneven load times | a 95th percentile far above the median, where normally it is not (limit set in rehearsal) |
+| Request rate | less than half of normal, more than twice normal, or no metrics at all |
+
+**Hiccups.** A single period outside the range opens no incident and is noted as a hiccup. An incident that subsides before an adjustment took effect is noted as one too. Three hiccups of the same indicator and service within 10 minutes make the agent investigate. Services export metrics at least every 5 seconds, so a shorter hiccup is noted by its count of failed requests, but its duration is not known.
+
+**Per instance.** The rules are applied to each service and to each of its instances. When only some instances are outside their normal range, the incident names them. An instance is also compared with its siblings: a value above 3 times the median of the others counts as outside, even without a known normal.
+
+An incident subsides after three consecutive periods in which none of these holds. While no normal is known, only the error rate counts. These indicators come from `http.server.request.duration`, because sampling removes spans but not metric points (UC-005 BR-001).
+
+### Failure catalog
+
+*First set, from reading the demo stack's code. Each effect is confirmed before the failure joins the random choice.*
+
+| Kind | Source | What really happens | Expected effect | Mitigation |
+|---|---|---|---|---|
+| Database slow | connection | latency on the way to Postgres | both services slower, no errors | `bypassDatabase` |
+| Database unreachable | connection | connections refused or reset | slower, errors swallowed, answers from the upstream API | `bypassDatabase` |
+| Upstream slow | connection | latency on the way to the upstream APIs | slow only for requests that miss the cache | `cacheOnly` |
+| Upstream unreachable | connection | connections cut | 502 only for requests that miss the cache | `cacheOnly` |
+| Connection leak | failure flag | database connections are not returned to the pool | slower and slower until requests time out | switch the flag back; until then `bypassDatabase` |
+| Broken query | failure flag | the cache query names a missing column | swallowed errors, more upstream calls | switch the flag back; until then `bypassDatabase` |
+| Slow query | failure flag | the cache query locks or scans far more than needed | slower, only on one route | switch the flag back; until then `bypassDatabase` |
+| Unreadable answer | failure flag | an upstream answer is parsed with the wrong format | 502 for a share of the requests | switch the flag back; until then `cacheOnly` |
+| Personal forecast | bad release | `personalForecast` passes the user's name in an HTTP header, which fails for characters outside ASCII | errors for few users on one route of `geocode` | switch the release back |
+| Sick instance | failure flag | one of the defects above, targeted at a single `service.instance.id` | one instance slow or failing, its siblings healthy | switch the flag back |
+| Bad cache release | bad release | a new cache key format never matches | no cache hits, upstream load rises | switch the release back |
+| Bad client release | bad release | a new client retries without a limit | request rate to the upstream multiplies, latency rises | switch the release back |
+
+The demo stack caches each city without an expiry and the load repeats a few cities, so upstream failures show no effect until the cache is cleared. Switching them on includes clearing it.
