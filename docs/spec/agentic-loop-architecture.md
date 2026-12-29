@@ -2,19 +2,19 @@
 
 ```mermaid
 flowchart LR
-    subgraph poc["OTelFeature/poc"]
+    subgraph poc["demo stack"]
         load["load generator"] --> geocode & weather
         geocode & weather --> toxi["Toxiproxy"] --> db[("Postgres")] & up["upstream stubs"]
         geocode --> weather
         geocode & weather -- OTLP --> col["Collector"]
         flagd -- "gRPC sync" --> geocode & weather
     end
-    subgraph pi["Pi Roam"]
-        plugin["plugin:<br/>window, indicators,<br/>incidents, requests"] <--> agent["agent"]
-        plugin <--> op["operator's view"]
+    subgraph loop["added: the agentic loop"]
+        observer["observer:<br/>window, indicators,<br/>incidents, requests"] <--> agent["agent"]
+        observer <--> op["operator's view"]
     end
-    col -- "OTLP/HTTP" --> plugin
-    plugin -- "adjustments, mitigations" --> fs["flag service"]
+    col -- "OTLP/HTTP" --> observer
+    observer -- "adjustments, mitigations" --> fs["flag service"]
     chaos["chaos switcher"] -- "failure flags, bad releases" --> fs
     chaos -- "connection failures" --> toxi
     base["baseline flag file"] --> fs
@@ -25,15 +25,16 @@ flowchart LR
 
 | Component | Responsibility | Where |
 |---|---|---|
-| Plugin | Receives telemetry, derives indicators, detects incidents, gives the agent its tools, asks the operator | OTelFeature/pi-roam-otelfeature (OQ-29) |
-| Flag service | Merges baseline and changes, checks writers and limits, records each change, serves flagd | OTelFeature/pi-roam-otelfeature (OQ-29), own container |
-| Chaos switcher | Picks and switches failures, keeps the truth until it is revealed | OTelFeature/pi-roam-otelfeature (OQ-29), own container |
+| Observer | Receives telemetry, derives indicators, detects incidents, gives the agent its tools, asks the operator | `src/observer`, new |
+| Flag service | Merges baseline and changes, checks writers and limits, records each change, serves flagd | `src/flag-service`, new |
+| Chaos switcher | Picks and switches failures, keeps the truth until it is revealed | `src/chaos`, new |
 | Toxiproxy, flagd, Collector | Unmodified | released images |
-| Services, extensions | Detail gate, events, mitigation and failure flags | OTelFeature repositories |
+| `geocode`, `weather` | Events, mitigation flags, failure flags, bad releases | this repository, extended |
+| Both extensions | Detail gate | their own repositories, extended |
 
 ## Who decides what
 
-Not each reaction needs a flag change, and not each needs an agent. A targeting rule can already react inside a process: the extensions put the process's own error rate into the evaluation context. That is quick and works without Pi, but the process sees only itself.
+Not each reaction needs a flag change, and not each needs an agent. A targeting rule can already react inside a process: the extensions put the process's own error rate into the evaluation context. That is quick and works without the agent, but the process sees only itself.
 
 | Layer | Decides | Sees | Good for | Blind to |
 |---|---|---|---|---|
@@ -43,7 +44,7 @@ Not each reaction needs a flag change, and not each needs an agent. A targeting 
 
 **Why the reflex is not enough.** A service runs as several instances, and often only one is sick. A rule on `service.name` raises all of them. A rule on the error rate raises the right one, but it cannot say that the others are healthy, and that comparison is the information: one sick instance points to its node, its version or its connections, all sick instances point to the code or a dependency. More instances also mean fewer requests for each, and below 10 requests per interval the extension reports no error rate at all.
 
-**Why the agent is not enough.** It needs seconds to minutes. The reflex collects evidence in the meantime, and it still works when Pi or the model is unavailable.
+**Why the agent is not enough.** It needs seconds to minutes. The reflex collects evidence in the meantime, and it still works when the observer or the model is unavailable.
 
 So the reflex stays in the baseline, and the agent works on top of it.
 
@@ -56,7 +57,7 @@ flagd can read a source over HTTP or gRPC. Over gRPC the flag service pushes a c
 | Stopped | Effect |
 |---|---|
 | Agent or its model | No investigation. Active adjustments end at their expiry. |
-| Plugin or Pi | As above. The Collector drops what is meant for the plugin. |
+| Observer | As above. The Collector drops what is meant for it. |
 | Flag service | flagd and the services keep the last configuration, and expiries still apply because they are part of the rules. flagd cannot start without it, so it starts after the flag service and restarts with it. |
 | flagd | The services keep the last configuration. |
 | Chaos switcher | Active failures stay until the operator resets the demo. |
@@ -65,7 +66,7 @@ The row on the flag service is not measured yet. What was measured is that flagd
 
 ## Evidence
 
-Measured on 2026-12-29 against OTelFeature/poc `d1a8e97` (flagd v0.18.0, Collector v0.164.0) with a throwaway receiver in place of the plugin. Spans received per 15 s:
+Measured on 2026-12-29 against OTelFeature/poc `d1a8e97` (flagd v0.18.0, Collector v0.164.0) with a throwaway receiver in place of the observer. Spans received per 15 s:
 
 | State | `weather` | `geocode` |
 |---|---|---|
@@ -75,7 +76,7 @@ Measured on 2026-12-29 against OTelFeature/poc `d1a8e97` (flagd v0.18.0, Collect
 | `geocode` raised | 24 | 202 |
 
 - The Collector delivers traces and metrics as OTLP/JSON to a process on the host.
-- A targeting rule with an expiry on `$flagd.timestamp` ends on its own in both languages. flagd kept serving it correctly after a restart with no plugin running.
+- A targeting rule with an expiry on `$flagd.timestamp` ends on its own in both languages. flagd kept serving it correctly after a restart with no other component of the loop running.
 - These runs prove the rung `spans` with the scope of one service, and the expiry. Attributes, events, logs, routes and mitigation flags are not proven, because no component supports them yet.
 - Rejected: a second flagd source next to the file. Removing an override deleted the flag instead of restoring the file's version. Hence one source with a complete configuration (C-020).
 - flagd exits at startup when an HTTP source is unreachable. Hence the start order in [agentic-loop-architecture.md](agentic-loop-architecture.md).

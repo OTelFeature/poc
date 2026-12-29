@@ -27,7 +27,7 @@ erDiagram
     ENFORCEMENT_POINT ||--o{ SPAN_DECISION : "makes"
     SPAN_DECISION }o--|| EVALUATION_CONTEXT : "is evaluated with"
     SPAN_DECISION }o--|| TELEMETRY_POLICY : "applies"
-    CONNECTION ||--|{ SERVICE : "covers"
+    LOOP ||--|{ SERVICE : "observes"
     SERVICE ||--|{ INSTANCE : "runs as"
     INSTANCE ||--o{ HICCUP : "shows"
     INSTANCE ||--o{ INDICATOR : "is described by"
@@ -215,17 +215,13 @@ The outcome for one span start.
 
 Nothing about the decision is written onto the span (FR-014).
 
-### CONNECTION
+### LOOP
 
-The link between Pi and one connected system.
+The agentic loop of the running demo stack. There is one.
 
 | Attribute | Description | Data Type | Length/Precision | Validation Rules |
 |---|---|---|---|---|
-| name | Name shown to people | String | 100 | Not Null |
-| flagServiceUrl | Address of the flag service | String | 500 | Not Null, Unique |
-| flagServiceKey | The agent's writer key | String | 100 | Not Null |
-| token | Secret the Collector sends with each export | String | 100 | Not Null |
-| loopEnabled | Whether the agent may adjust; false after the operator stopped the loop | Boolean | 1 | Not Null |
+| enabled | Whether the agent may adjust; false after the operator stopped the loop | Boolean | 1 | Not Null |
 
 ### INSTANCE
 
@@ -307,7 +303,7 @@ A switched mitigation flag, approved by the operator.
 
 ### FAILURE
 
-A problem in the connected system. The chaos switcher knows it, and the plugin learns it only when the operator reveals it.
+A problem in the demo stack. The chaos switcher knows it, and the observer learns it only when the operator reveals it.
 
 | Attribute | Description | Data Type | Length/Precision | Validation Rules |
 |---|---|---|---|---|

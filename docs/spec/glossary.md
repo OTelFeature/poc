@@ -47,18 +47,17 @@ here.
 | Gated flag | In Flagsmith mode, a flag whose Flagsmith switch decides whether its rules reach flagd: switched off, the proxy serves it as in the baseline preset, without targeting (UC-008 BR-014). | |
 | Script beat | One step of the talk script that a demo performs (Demo 1, Demo 2, Demo 3). | |
 | End-to-end suite | The automated tests that run the script beats against the real stack in GitHub Actions (NFR-015). | |
-| Agent | The Pi agent that investigates incidents and proposes adjustments. It acts only through the plugin. | |
-| Plugin | The Pi Roam plugin specified here: receiver, indicators, incidents, requests and the operator's view. | |
-| Connected system | The services, Collector and flagd that one connection covers. | |
+| Agent | The AI agent that investigates incidents and proposes adjustments. It acts only through the observer. | |
+| Observer | The component that receives the Collector's telemetry, derives indicators, detects incidents, gives the agent its tools and shows the operator what happens. | |
 | Instance | One running process of a service, such as a pod, identified by its `service.instance.id`. | |
 | Reflex | A standing targeting rule by which an instance raises its own telemetry. | |
-| Window | The recent raw telemetry the plugin holds in memory. | |
-| Indicator | A value the plugin derives from the window for one service, such as its error rate or telemetry rate. | |
+| Window | The recent raw telemetry the observer holds in memory. | |
+| Indicator | A value the observer derives from the window for one service, such as its error rate or telemetry rate. | |
 | Signal | One of the OpenTelemetry signals: metrics, traces, logs. | |
 | Ladder | The order metrics, lean spans, sampling, more spans, attributes and events, logs, in which detail and cost rise. | |
 | Rung | One step of the ladder. | |
 | Lean span | A span that identifies the call (route, status, service) and carries no further detail. | |
-| Map | The lean spans of the connected system together: what calls what and whether it worked. | |
+| Map | The lean spans of the demo stack together: what calls what and whether it worked. | |
 | Event | A named log record correlated with a span that explains what happened there. Not a span event, whose API OpenTelemetry deprecated. | |
 | Detailed sample | The small share of traces that carry events at all times. | |
 | View | A visual the agent makes from indicators for the question at hand. | |
@@ -74,7 +73,7 @@ here.
 | Mitigation flag | A flag of the application that changes its behaviour, such as bypassing the database. | |
 | Limit | A bound on what a writer may change. The flag service enforces it. | |
 | Request | An adjustment beyond the agent's own authority that waits for the operator. | |
-| Failure | A problem the chaos switcher causes in the connected system, such as a slow database connection. | |
+| Failure | A problem the chaos switcher causes in the demo stack, such as a slow database connection. | |
 | Failure catalog | The failures the demo can induce, each with its effect and how to undo it. | |
 | Chaos switcher | The component that picks failures at random and switches them on and off. | Chaos monkey, Chaos tool |
 | Failure flag | A flag that switches a genuine defect in a service on. The agent never sees it. | |

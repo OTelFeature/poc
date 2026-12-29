@@ -32,10 +32,10 @@ The talk builds the loop in iterations. Simon shows a solution that looks finish
 
 | Iteration | Simon shows | Juliano objects |
 |---|---|---|
-| 1. One instance | An instance of `weather` fails. A targeting rule raises its sampling by itself. No agent, no Pi. "Done." | "That is one pod. What about the others of the service?" |
+| 1. One instance | An instance of `weather` fails. A targeting rule raises its sampling by itself. No agent. "Done." | "That is one pod. What about the others of the service?" |
 | 2. The whole service | The agent compares all instances: one is sick, two are healthy. It goes deeper on the sick one only and says what sets it apart. | "That one was easy, it was failing loudly. What if almost nobody notices?" |
 | 3. Jörg | The master story. The rule of iteration 1 stays silent, because 2 % is below its threshold. The agent finds it, and stops at the user's name. | "You let an agent read names? And change production?" |
-| 4. Who is in control | The two approvals, the limits, the record. Then Simon stops Pi while telemetry is raised, and it returns by itself. | - |
+| 4. Who is in control | The two approvals, the limits, the record. Then Simon stops the observer and the agent while telemetry is raised, and it returns by itself. | - |
 
 The wording is a sketch for the speakers. What the system has to show in each iteration is binding.
 

@@ -14,13 +14,13 @@
 
 ## Preconditions
 
-- The demo stack runs from its released images with the plugin's configuration and the lean [baseline](../entity_model.md#baseline).
+- The demo stack runs from its released images with the observer's configuration and the lean [baseline](../entity_model.md#baseline).
 
 ## Flow
 
 | Step | Name | Description | Test Data | Use Case |
 |---|---|---|---|---|
-| 1 | Connect | The connection becomes live and lists both services | `geocode`, `weather` | [UC-010](../use_cases/UC-010-connect-a-system.md) |
+| 1 | Start | The loop is ready and lists both services | `geocode`, `weather` | [UC-010](../use_cases/UC-010-start-the-agentic-loop.md) |
 | 2 | Observe | The overview shows an error rate of 0 | - | [UC-011](../use_cases/UC-011-observe-the-running-system.md) |
 | 3 | Break | The cache query is broken | failure flag, chosen, not random | [UC-017](../use_cases/UC-017-cause-a-failure.md) |
 | 4 | Investigate | The incident opens and the agent takes it up | indicator latency, error rate flat | [UC-012](../use_cases/UC-012-investigate-a-failing-service.md) |
@@ -35,8 +35,8 @@
 1. **Scope**: while details are on for `weather`, each of its affected spans has at least one event, and `geocode` has detail for the detailed sample only.
 2. **Times**: detection, reaction and propagation meet NFR-018, NFR-019 and NFR-020.
 3. **Limits**: an adjustment of a flag outside the ladder, without an expiry, or of details for all services does not become active without the operator.
-4. **Expiry without the plugin**: with the plugin stopped during an adjustment, `weather` creates detail for the detailed sample only within 15 seconds after the expiry.
-5. **Restarts**: with the plugin stopped, flagd and the flag service restarted serve the baseline and any adjustment that has not expired.
+4. **Expiry without the observer**: with the observer stopped during an adjustment, `weather` creates detail for the detailed sample only within 15 seconds after the expiry.
+5. **Restarts**: with the observer stopped, flagd and the flag service restarted serve the baseline and any adjustment that has not expired.
 6. **Merging**: a preset applied during an adjustment becomes the baseline, the adjustment stays active until its expiry, and no flag is missing from flagd at any time.
 7. **Writers**: the agent's key cannot read or change a failure flag, and the chaos switcher's key cannot change a ladder flag.
 8. **Restored**: at the end the flag definitions equal those at the start.

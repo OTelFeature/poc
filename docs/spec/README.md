@@ -17,7 +17,7 @@ The noisy-demo workload (OTelFeature/poc#23) is deferred (P2).
 OpenTelemetry and OpenFeature* (16 March 2027), builds on the same demo stack and
 extensions. Its spec is part of these catalogs: start with
 [agentic-loop-vision.md](agentic-loop-vision.md). It is a draft, and nothing of it is
-implemented. It covers UC-010 to UC-019 and also adds events and logs, which the first
+implemented. It describes what is added to the demo stack, covers UC-010 to UC-019 and also adds events and logs, which the first
 talk leaves out.
 
 ## Process: AI Unified Process (AIUP)
@@ -76,7 +76,7 @@ Use cases:
 | [UC-007](use_cases/UC-007-see-flag-evaluations-in-trace.md) | See flag evaluations in the trace | Demo 3 "flag explains itself" (OQ-9) |
 | [UC-008](use_cases/UC-008-run-demo-on-stage.md) | Run the demo on stage | all |
 | [UC-009](use_cases/UC-009-try-demo-from-public-repo.md) | Try the demo from the public repository | CTA |
-| [UC-010](use_cases/UC-010-connect-a-system.md) | Connect a system | agentic loop: set-up |
+| [UC-010](use_cases/UC-010-start-the-agentic-loop.md) | Start the agentic loop | agentic loop: set-up |
 | [UC-011](use_cases/UC-011-observe-the-running-system.md) | Observe the running system | agentic loop: Quiet; all parts |
 | [UC-012](use_cases/UC-012-investigate-a-failing-service.md) | Investigate a failing service | agentic loop: The whole service; Jörg |
 | [UC-013](use_cases/UC-013-adjust-instrumentation.md) | Adjust instrumentation | agentic loop: The whole service; Jörg |
@@ -362,7 +362,7 @@ row so references stay valid.
 | OQ-18 | Are the [limits](entity_model.md#limits) right? Wide when shallow, deep when narrow. | **Open.** Recommendation: Start with them, tune in rehearsal. | Simon | agentic loop |
 | OQ-19 | May the agent also reduce telemetry below the baseline? | **Open.** Recommendation: No. It only steps down the ladder and returns. | Simon | agentic loop |
 | OQ-20 | How are attributes, events and logs gated at the source? Neither extension does it today, and the Python one has no log pipeline. | **Open.** Recommendation: One new flag `detailLevel` in both extensions, Java first. More spans need no new flag. | Simon | agentic loop |
-| OQ-21 | Where do the demo stack's own changes live? | **Open.** Recommendation: Events, attributes, mitigation flags and a lean baseline preset in OTelFeature/poc. The failure flags too. Flag service, chaos switcher, Toxiproxy, Collector export and metric interval come as a compose overlay here. | Simon | agentic loop |
+| OQ-21 | Is the loop on by default? | **Open.** Recommendation: No. It is a compose overlay, like Dash0 and Flagsmith mode, so the first talk's demo stays runnable as it is. | Simon | agentic loop |
 | OQ-22 | Does the database client span stay on the map? The demo stack's Demo 3 drops it as noise. | **Open.** Recommendation: Yes. It is an I/O call and shows where the failure begins; its detail goes into the event. | Simon | agentic loop |
 | OQ-23 | Is a random failure part of the slot, or a spare? | **Open.** Recommendation: Spare. The two chosen failures tell the story, and the random one proves it is no script when somebody asks. | Simon | agentic loop |
 | OQ-24 | Is following one route part of the talk? It needs OTelFeature/poc#129 in both extensions. | **Open.** Recommendation: Build it last. Service and parent tell the same story, and the demo stack has only one or two routes per service. | Simon | agentic loop |
@@ -370,7 +370,7 @@ row so references stay valid.
 | OQ-26 | May the agent see `user.name` at all, or only a derived property such as "contains characters outside ASCII"? | **Open.** Recommendation: The name, after approval. It makes the question of trust concrete, and the derived property assumes that somebody already knew the cause. The names in the demo are invented. | Simon | agentic loop |
 | OQ-27 | Can the stage laptop run three instances of `weather`? D17 needs them, and each is a Java process. | **Open.** Recommendation: Measure it in WP-6. If it is too much, use three of `geocode`, which is Python. | Simon | agentic loop |
 | OQ-28 | Do the extensions get a memory: keep the details of each request until it ends, and send them only when it failed or was slow (FR-069)? It is the only real answer to a single hiccup, and it costs memory and CPU in the service all the time. | **Open.** Recommendation: Not for the talk. Name it as the next step, and open an issue in OTelFeature/poc for the idea. | Simon | agentic loop |
-| OQ-29 | Where does the code of the plugin, the flag service and the chaos switcher live? | **Open.** Recommendation: In a repository of its own, OTelFeature/pi-roam-otelfeature, because a Pi Roam plugin is installed from its repository. Its spec stays here. | Simon | agentic loop |
+| OQ-29 | Which agent runs the loop? | **Open.** Recommendation: The observer offers its tools over MCP, so that adopters can use the agent they have. The speakers choose one for the stage. The spec depends on none. | Simon | agentic loop |
 
 ## Validation
 

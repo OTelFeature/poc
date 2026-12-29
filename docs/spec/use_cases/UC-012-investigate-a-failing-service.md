@@ -7,7 +7,7 @@
 **Primary Actor:** Agent  
 **Secondary Actors:** Collector  
 **Goal:** The agent finds the likely root cause of an incident, first wide and shallow, then narrow and deep, and only as far as the question needs.  
-**Trigger:** The plugin opens an incident for a service.  
+**Trigger:** The observer opens an incident for a service.  
 **Status:** Draft  
 **Requirements:** FR-030, FR-035, FR-036, FR-043, FR-047, FR-049, FR-053, FR-054, FR-060, FR-061, FR-062, FR-064, FR-065, NFR-018, NFR-019, NFR-026, NFR-029, C-025  
 **Work Items:** none yet  
@@ -16,11 +16,11 @@
 
 ## Preconditions
 
-- The connection is live (UC-010) and the loop is enabled.
+- The loop is ready (UC-010) and the loop is enabled.
 
 ## Main Success Scenario
 
-1. The plugin gives the agent the incident: service, the indicator that left its normal range, start and current rung.
+1. The observer gives the agent the incident: service, the indicator that left its normal range, start and current rung.
 2. **Detect:** the agent compares the indicators of all services, and of the instances of the affected one.
 3. The agent reads the affected lean spans and states what metrics and map do not explain.
 4. **Locate:** the agent raises sampling and spans for the affected service (UC-013).
@@ -81,7 +81,7 @@
 **Trigger:** The agent does not take up the incident within 60 seconds (step 1)  
 **Flow:**
 
-1. The plugin shows the incident to the operator as not investigated.
+1. The observer shows the incident to the operator as not investigated.
 2. Use case ends.
 
 ### A7: Another service is affected
@@ -89,7 +89,7 @@
 **Trigger:** Another incident opens while this one is open (step 5)  
 **Flow:**
 
-1. The plugin adds it to the running investigation.
+1. The observer adds it to the running investigation.
 2. The agent decides from the map whether both share one root cause. When they do not, it states one finding for each.
 3. Use case continues at step 6.
 
@@ -144,7 +144,7 @@
 
 ### BR-001: Detection is arithmetic
 
-The plugin opens and closes incidents by the rules in the [entity model](../entity_model.md#detection). The agent cannot open, close or suppress one.
+The observer opens and closes incidents by the rules in the [entity model](../entity_model.md#detection). The agent cannot open, close or suppress one.
 
 ### BR-002: A finding is a hypothesis
 
@@ -152,7 +152,7 @@ The agent presents a finding as likely, never as certain.
 
 ### BR-003: One rung at a time
 
-The agent reads a rung before it asks for the next one. The plugin answers with summaries first, and with single spans, attributes or events only when asked for them.
+The agent reads a rung before it asks for the next one. The observer answers with summaries first, and with single spans, attributes or events only when asked for them.
 
 ### BR-004: Success can hide a failure
 

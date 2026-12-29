@@ -6,7 +6,7 @@
 **Use Case Name:** Cause a failure  
 **Primary Actor:** Operator  
 **Secondary Actors:** Chaos switcher  
-**Goal:** The operator puts the connected system into real trouble that the agent does not know about, and can end it at any time.  
+**Goal:** The operator puts the demo stack into real trouble that the agent does not know about, and can end it at any time.  
 **Trigger:** The operator starts the chaos switcher's choice.  
 **Status:** Draft  
 **Requirements:** FR-050, FR-051, FR-052, FR-058, FR-059, NFR-027, NFR-028, C-028  
@@ -16,18 +16,18 @@
 
 ## Preconditions
 
-- The connected system runs with normal traffic and no active failure.
+- The demo stack runs with normal traffic and no active failure.
 
 ## Main Success Scenario
 
 1. The operator asks for a random failure.
 2. The chaos switcher picks one from the [failure catalog](../entity_model.md#failure-catalog) and confirms only that a failure is active.
 3. The chaos switcher switches it on, in the connections or through the flag service.
-4. The connected system shows the effect.
+4. The demo stack shows the effect.
 5. The operator asks to reveal the failure.
 6. The chaos switcher shows its kind, source and start time.
 7. The operator undoes the failure.
-8. The connected system recovers.
+8. The demo stack recovers.
 
 ## Alternative Flows
 
@@ -85,7 +85,7 @@
 
 ### BR-001: Kept from the agent
 
-The agent learns neither the active failure nor that a chaos switcher exists. The flag service hides failure flags from the agent's key, the services do not record their evaluation, and the chaos switcher sends no telemetry to the plugin.
+The agent learns neither the active failure nor that a chaos switcher exists. The flag service hides failure flags from the agent's key, the services do not record their evaluation, and the chaos switcher sends no telemetry to the observer.
 
 ### BR-002: Genuine defects
 

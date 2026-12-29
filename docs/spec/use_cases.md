@@ -55,7 +55,7 @@ flag presets (UC-008). There is no separate Speaker actor (Simon, 2026-10-16).
 
 ## Agentic loop
 
-The agent is an actor outside the system boundary on purpose: what it asks for is input to be checked, first by the plugin and finally by the flag service. UC-017 belongs to the demo, not to the plugin.
+The agent is an actor outside the system boundary on purpose: what it asks for is input to be checked, first by the observer and finally by the flag service.
 
 ```mermaid
 flowchart LR
@@ -65,8 +65,8 @@ flowchart LR
     fs["⚙️ Flag service"]
     chaos["⚙️ Chaos switcher"]
 
-    subgraph plugin["Agentic telemetry loop"]
-        UC010(["UC-010<br/>Connect a system"])
+    subgraph loop["Demo stack with the agentic loop"]
+        UC010(["UC-010<br/>Start the agentic loop"])
         UC011(["UC-011<br/>Observe the running system"])
         UC012(["UC-012<br/>Investigate a failing service"])
         UC013(["UC-013<br/>Adjust instrumentation"])

@@ -17,7 +17,7 @@
 ## Preconditions
 
 - An incident is open.
-- The operator declared at least one mitigation flag for the connection.
+- The operator declared at least one mitigation flag for the demo stack.
 
 ## Main Success Scenario
 
@@ -25,11 +25,11 @@
 2. The agent proposes one, with its effect, its downside and the finding behind it.
 3. The operator approves (UC-014).
 4. The flag service switches the flag and flagd serves it.
-5. The plugin compares the indicators before and after, and records the effect.
+5. The observer compares the indicators before and after, and records the effect.
 6. The agent reports whether the mitigation helped.
 7. The operator repairs the root cause.
 8. The operator undoes the mitigation.
-9. The plugin confirms that the indicators stay normal.
+9. The observer confirms that the indicators stay normal.
 
 ## Alternative Flows
 
@@ -54,7 +54,7 @@
 **Trigger:** The indicators are not back in their normal range after 60 seconds (step 5)  
 **Flow:**
 
-1. The plugin records that it had no effect, or made things worse.
+1. The observer records that it had no effect, or made things worse.
 2. The flag service restores the flag's previous value.
 3. The agent treats its finding as unconfirmed and continues the investigation (UC-012).
 4. Use case ends.
@@ -64,7 +64,7 @@
 **Trigger:** The indicators leave their normal range after the mitigation was undone (step 9)  
 **Flow:**
 
-1. The plugin offers the operator to switch the mitigation on again.
+1. The observer offers the operator to switch the mitigation on again.
 2. Use case continues at step 7 when the operator accepts. Otherwise the use case ends.
 
 ## Postconditions

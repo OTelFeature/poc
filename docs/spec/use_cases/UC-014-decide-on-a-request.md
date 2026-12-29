@@ -7,7 +7,7 @@
 **Primary Actor:** Operator  
 **Secondary Actors:** Agent  
 **Goal:** The operator decides about an adjustment beyond the agent's authority or a mitigation, knowing its effect and why it is wanted.  
-**Trigger:** The plugin raises a request.  
+**Trigger:** The observer raises a request.  
 **Status:** Draft  
 **Requirements:** FR-040, FR-043, FR-062  
 **Work Items:** none yet  
@@ -20,10 +20,10 @@
 
 ## Main Success Scenario
 
-1. The plugin shows the reason and what changes: for an adjustment the scope, rung, duration, exceeded limit and expected telemetry rate; for a personal attribute its name, the route and the duration; for a mitigation the flag, its effect and the finding behind it.
+1. The observer shows the reason and what changes: for an adjustment the scope, rung, duration, exceeded limit and expected telemetry rate; for a personal attribute its name, the route and the duration; for a mitigation the flag, its effect and the finding behind it.
 2. The operator approves.
-3. The plugin applies it as shown.
-4. The plugin records the operator, the answer and the time.
+3. The observer applies it as shown.
+4. The observer records the operator, the answer and the time.
 5. The agent continues with the result.
 
 ## Alternative Flows
@@ -33,7 +33,7 @@
 **Trigger:** The operator declines (step 2)  
 **Flow:**
 
-1. The plugin records the answer and tells the agent, with the operator's comment when there is one.
+1. The observer records the answer and tells the agent, with the operator's comment when there is one.
 2. Use case ends.
 
 ### A2: No answer
@@ -41,7 +41,7 @@
 **Trigger:** The operator does not answer within 5 minutes, or the incident subsides first (step 2)  
 **Flow:**
 
-1. The request lapses and the plugin tells the agent.
+1. The request lapses and the observer tells the agent.
 2. Use case ends.
 
 ## Postconditions

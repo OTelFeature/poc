@@ -16,18 +16,18 @@
 
 ## Preconditions
 
-- The connection is live (UC-010).
+- The loop is ready (UC-010).
 
 ## Main Success Scenario
 
 1. The agent names the scope, the rung, the duration and the reason.
-2. The plugin passes the adjustment to the flag service.
+2. The observer passes the adjustment to the flag service.
 3. The flag service checks it against the agent's limits.
 4. The flag service places the condition with its expiry before the baseline's rule in each flag of the rung, and removes the adjustment it replaces.
 5. flagd receives the merged configuration and serves it.
-6. The plugin confirms the change with flagd and records it.
+6. The observer confirms the change with flagd and records it.
 7. The services in scope create the additional telemetry, correlated with their spans.
-8. The plugin confirms to the agent that it arrives.
+8. The observer confirms to the agent that it arrives.
 
 ## Alternative Flows
 
@@ -36,7 +36,7 @@
 **Trigger:** The adjustment exceeds a limit that the operator may approve (step 3)  
 **Flow:**
 
-1. The plugin raises a request to the operator (UC-014).
+1. The observer raises a request to the operator (UC-014).
 2. Use case continues at step 4 when approved. Otherwise the use case ends.
 
 ### A2: Never allowed
@@ -44,7 +44,7 @@
 **Trigger:** The adjustment breaks a limit in the *Never* column, or the loop is stopped (step 3)  
 **Flow:**
 
-1. The flag service refuses and names the limit. The plugin records the refusal.
+1. The flag service refuses and names the limit. The observer records the refusal.
 2. Use case ends.
 
 ### A3: The operator changes the baseline
@@ -60,7 +60,7 @@
 **Trigger:** flagd does not serve the change within 10 seconds (step 6)  
 **Flow:**
 
-1. The plugin removes the adjustment and reports the failure to the agent.
+1. The observer removes the adjustment and reports the failure to the agent.
 2. Use case ends.
 
 ### A5: Too much telemetry
@@ -68,7 +68,7 @@
 **Trigger:** The telemetry rate exceeds the limit while the adjustment is active (step 8)  
 **Flow:**
 
-1. The plugin removes the adjustment and tells the agent.
+1. The observer removes the adjustment and tells the agent.
 2. Use case ends.
 
 ## Postconditions
@@ -76,7 +76,7 @@
 ### Success Postconditions
 
 - Only the services in scope create more telemetry.
-- The adjustment has an expiry that applies without the plugin.
+- The adjustment has an expiry that applies without the observer.
 
 ### Failure Postconditions
 
@@ -86,11 +86,11 @@
 
 ### BR-001: The flag service enforces the limits
 
-The limits in the [entity model](../entity_model.md#limits) hold for each adjustment, whatever the agent or the text it read says. The agent cannot change them, and neither can the plugin.
+The limits in the [entity model](../entity_model.md#limits) hold for each adjustment, whatever the agent or the text it read says. The agent cannot change them, and neither can the observer.
 
 ### BR-002: The expiry is part of the rule
 
-The expiry stands in the targeting rule, so each service ends the adjustment itself. This holds while the clocks of the services and Pi agree within 5 seconds.
+The expiry stands in the targeting rule, so each service ends the adjustment itself. This holds while the clocks of the services and the flag service agree within 5 seconds.
 
 ### BR-003: Changes do not collide
 

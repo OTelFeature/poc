@@ -6,8 +6,8 @@
 **Use Case Name:** Observe the running system  
 **Primary Actor:** Operator  
 **Secondary Actors:** Agent  
-**Goal:** The operator understands how the connected system behaves right now without a telemetry backend or a query language.  
-**Trigger:** The operator opens the connection.  
+**Goal:** The operator understands how the demo stack behaves right now without a telemetry backend or a query language.  
+**Trigger:** The operator opens the overview.  
 **Status:** Draft  
 **Requirements:** FR-030, FR-032, FR-033, FR-034, FR-043, FR-047, NFR-022, NFR-026, C-021, C-025  
 **Work Items:** none yet  
@@ -16,12 +16,12 @@
 
 ## Preconditions
 
-- The connection is live (UC-010).
+- The loop is ready (UC-010).
 
 ## Main Success Scenario
 
-1. The plugin shows each service's request rate, error rate, latency and telemetry rate, and the map between services, updated as telemetry arrives.
-2. The plugin shows each service's current rung, active adjustments with their remaining time, and the record of past decisions.
+1. The observer shows each service's request rate, error rate, latency and telemetry rate, and the map between services, updated as telemetry arrives.
+2. The observer shows each service's current rung, active adjustments with their remaining time, and the record of past decisions.
 3. The operator asks a question about the system.
 4. The agent reads the indicators, then the map, then events where the question needs them.
 5. The agent answers and names the period and the services its answer rests on.
@@ -44,7 +44,7 @@
 **Trigger:** No telemetry arrives for 30 seconds (step 1)  
 **Flow:**
 
-1. The plugin marks the indicators as stale and shows since when.
+1. The observer marks the indicators as stale and shows since when.
 2. Use case continues at step 1 once telemetry arrives.
 
 ## Postconditions
