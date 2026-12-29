@@ -24,8 +24,8 @@ Why it carries the talk:
 | Locate | the failing traces end in `geocode`; the call to `weather` is missing | raises spans in `geocode`, the parent of `weather` | `telemetryLevel`, `recordSpan` |
 | Explain | the event of the failing calls: a character that cannot be encoded | asks to see which users are affected | - |
 | Decide | - | the operator allows `user.name` for this route and 5 minutes | `detailLevel` |
-| Root cause | each failing name has a character outside ASCII, no working one has; `personalForecast` was switched on shortly before | states the finding, proposes to switch it back | - |
-| Mitigate | - | the operator approves | `personalForecast` off |
+| Root cause | each failing name has a character outside ASCII, no working one has; all of these requests used the flag `personalForecast`, and so did the working ones, so the flag alone is only a hint | states the finding | - |
+| Fix | the failing requests all used `personalForecast` | switches it back by itself | `personalForecast` off |
 | Return | errors stop | returns to the baseline, sampling included | all back |
 
 ## Dramaturgy: Juliano objects
@@ -36,8 +36,8 @@ The talk builds the loop in iterations. Simon shows a solution that looks finish
 |---|---|---|
 | 1. One instance | An instance of `weather` fails. A targeting rule raises its sampling by itself. No agent. "Done." | "That is one pod. What about the others of the service?" |
 | 2. The whole service | The agent compares all instances: one is sick, two are healthy. It goes deeper on the sick one only and says what sets it apart. | "That one was easy, it was failing loudly. What if almost nobody notices?" |
-| 3. Jörg | The master story. The rule of iteration 1 stays silent, because 2 % is below its threshold. The agent finds it, and stops at the user's name. | "You let an agent read names? And change production?" |
-| 4. Who is in control | The two approvals, the limits, the record. Then Simon stops the observer and the agent while telemetry is raised, and it returns by itself. | - |
+| 3. Jörg | The master story. The rule of iteration 1 stays silent, because 2 % is below its threshold. The agent finds it, stops at the user's name to ask, and switches the bad flag back by itself. | "You let an agent read names? And change production?" |
+| 4. Who is in control | What it may do alone and what not, the record of each step, and how to undo it. Telemetry is already back to normal. | - |
 
 The wording is a sketch for the speakers. What the system has to show in each iteration is binding.
 
@@ -45,7 +45,7 @@ The wording is a sketch for the speakers. What the system has to show in each it
 
 ## What the agent reacts to
 
-Not errors alone, but the usual problems. In each case the agent notices, looks closer, explains and suggests, and the operator approves.
+Not errors alone, but the usual problems. In each case the agent notices, looks closer and explains. A flag that causes the problem it switches back by itself. A workaround it suggests, and the operator approves.
 
 | The agent notices | It may suggest |
 |---|---|
@@ -75,10 +75,10 @@ The demo runs the whole time, visible next to or between the slides. Failures ar
 | 1 to 3 | Recap: what we did last time, see below | quiet; at minute 3 one pod is made sick, the agent is still off |
 | 3 to 5 | The idea: metrics detect, spans map, events explain. Who turns the detail up? An agent | the sick pod raises its own sampling |
 | 5 to 7 | 1. One pod (S1). "What about the others?" | the agent is switched on and compares the three pods |
-| 7 to 9 | 2. The whole service: what the agent found | the pod is healed; at minute 8 the feature that fails for umlauts is switched on |
+| 7 to 9 | 2. The whole service: what the agent found | the agent switches the flag back that made the pod sick; at minute 8 the feature that fails for umlauts is switched on |
 | 9 to 10 | Discussion: is a plain rule engine enough? | first errors; the agent notices and raises sampling |
-| 10 to 15 | 3. The user with an umlaut (S2): what the agent did so far, then both approvals live | the agent asks for the names, explains, suggests to switch the feature back |
-| 15 to 17 | 4. Who is in control: limits and record | the agent is stopped while telemetry is raised, and it returns by itself |
+| 10 to 15 | 3. The user with an umlaut (S2): what the agent did so far, then the approval live | the agent asks for the names, explains, and switches the feature back by itself |
+| 15 to 17 | 4. Who is in control: what the agent may do alone, the record, how to undo it | errors are gone, telemetry returns to the baseline |
 | 17 to 19 | Trade-offs: hiccups we miss, cost, wrong findings, when not to use an agent | quiet again |
 | 19 to 20 | Close: what to take home, link to the repository | quiet |
 

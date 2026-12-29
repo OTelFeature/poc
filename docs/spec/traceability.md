@@ -335,12 +335,12 @@ The planned GitHub issues. WP-1 comes first because it fixes the contracts the o
 | WP-8 | Events, attributes and lean baseline in the demo stack | Both services create events for each call to a dependency, swallowed errors included; opt-in attributes and `user.name`; users with names in the load generator and 5 forecasts per second; the baseline preset; in OTelFeature/poc, spec first there | UC-010, UC-016 | WP-1 | 2 |
 | WP-13 | Detail gate in the Python extension | `detailLevel`, a log pipeline and `service.instance.id` as context key in OTelFeature/otelfeature-instrument | UC-013 | WP-1 | 2 |
 | WP-14 | Mitigation flags in the demo stack | `bypassDatabase`, `cacheOnly`, `forecastWithoutWeather` in both services | UC-018 | WP-1 | 2 |
-| WP-18 | Failure flags and bad releases in the demo stack | `personalForecast` first, then the other genuine defects of the catalog, failure flags kept out of telemetry | UC-016, UC-017 | WP-1 | 2 |
+| WP-18 | Failure flags and bad releases in the demo stack | `personalForecast` first, then the other genuine defects of the catalog, failure flags with ordinary names, all flag evaluations recorded on the spans | UC-016, UC-017 | WP-1 | 2 |
 | WP-4 | Limits | The agent's limits, approval key and loop stop in the flag service | UC-013, UC-014, UC-015 | WP-3 | 3 |
 | WP-9 | Incident detection | Normal range, three indicators, hiccups, incidents opened and closed, agent woken | UC-012, UC-019 | WP-2 | 3 |
 | WP-17 | Chaos switcher | Failure catalog, random and seeded choice, several at once, reveal and undo, Toxiproxy and flag service as its two levers | UC-017 | WP-3, WP-6 | 3 |
 | WP-10 | Agent tools, instructions and requests | Reading rung by rung, adjusting, requests to the operator, findings, views, traps | UC-011 to UC-015, UC-019 | WP-2, WP-4 | 4 |
-| WP-15 | Mitigation in the observer | Declared flags, switching and undoing, judging the effect from metrics | UC-018 | WP-4, WP-9 | 4 |
+| WP-15 | Mitigation in the observer | Switching a flag back, workarounds, undoing, judging the effect from metrics | UC-018 | WP-4, WP-9 | 4 |
 | WP-11 | Journeys end to end | TC-009 and TC-011 automated against the demo stack, TC-010 as a report, conformance check with [Weaver](https://github.com/open-telemetry/weaver) (`registry live-check`) | all | WP-5 to WP-10, WP-13 to WP-15, WP-17, WP-18 | 5 |
 | WP-12 | Rehearsal | Three runs in a row with the real model, limits tuned, fallback recorded | UC-016 | WP-11 | 6 |
 | WP-16 | Follow one route | Subtree marking in both extensions (OTelFeature/poc#129) and the route scope in the observer | UC-013 | WP-7, WP-13 | after WP-11 |

@@ -291,7 +291,7 @@ An adjustment or a mitigation that waits for the operator.
 
 ### MITIGATION
 
-A switched mitigation flag, approved by the operator.
+A flag switched to end a failure: a flag switched back by the agent, or a mitigation flag approved by the operator.
 
 | Attribute | Description | Data Type | Length/Precision | Validation Rules |
 |---|---|---|---|---|
@@ -771,6 +771,7 @@ Flags are grouped in flag sets. A writer's key opens its own sets only.
 |---|---|---|---|
 | Operator | everything, and the baseline | everything | - |
 | Agent | the [ladder](#ladder) flags | telemetry and application sets | within the agent's limits; each change has an expiry |
+| Agent, switching back | a flag of the services that was evaluated on failing requests, to its default value only | telemetry and application sets | see [Limits](#limits) |
 | Agent with the operator's approval | the same with wider limits; mitigation flags | telemetry and application sets | the operator's approval is a separate key the agent never holds |
 | Chaos switcher | failure flags and bad releases | the same | none in the telemetry set |
 
@@ -811,7 +812,8 @@ The ratio is decided when a trace starts, before anyone knows whether it will fa
 
 | Limit | Agent alone | With the operator's approval | Never |
 |---|---|---|---|
-| Flags | those of the [ladder](#ladder) | [mitigation flags](#mitigation-flags) | all others, among them `otelEnabled` |
+| Flags | those of the [ladder](#ladder); switching back a flag seen on failing requests | [mitigation flags](#mitigation-flags) | all others, among them `otelEnabled` |
+| Switching back | to the default value, one flag at a time, undone when it does not help | - | to any other value |
 | Rung `sampling` | all services, 5 minutes | 30 minutes | no expiry |
 | Rung `spans` | all services, 2 minutes; one instance, one service or service and parent, 5 minutes | all services, 30 minutes | no expiry |
 | Rung `details` | one instance, one service, service and parent, or one route, 5 minutes | all services, 30 minutes | no expiry |
@@ -851,12 +853,12 @@ An incident subsides after three consecutive periods in which none of these hold
 | Database unreachable | connection | connections refused or reset | slower, errors swallowed, answers from the upstream API | `bypassDatabase` |
 | Upstream slow | connection | latency on the way to the upstream APIs | slow only for requests that miss the cache | `cacheOnly` |
 | Upstream unreachable | connection | connections cut | 502 only for requests that miss the cache | `cacheOnly` |
-| Connection leak | failure flag | database connections are not returned to the pool | slower and slower until requests time out | `bypassDatabase` |
-| Broken query | failure flag | the cache query names a missing column | swallowed errors, more upstream calls | `bypassDatabase` |
-| Slow query | failure flag | the cache query locks or scans far more than needed | slower, only on one route | `bypassDatabase` |
-| Unreadable answer | failure flag | an upstream answer is parsed with the wrong format | 502 for a share of the requests | `cacheOnly` |
+| Connection leak | failure flag | database connections are not returned to the pool | slower and slower until requests time out | switch the flag back; until then `bypassDatabase` |
+| Broken query | failure flag | the cache query names a missing column | swallowed errors, more upstream calls | switch the flag back; until then `bypassDatabase` |
+| Slow query | failure flag | the cache query locks or scans far more than needed | slower, only on one route | switch the flag back; until then `bypassDatabase` |
+| Unreadable answer | failure flag | an upstream answer is parsed with the wrong format | 502 for a share of the requests | switch the flag back; until then `cacheOnly` |
 | Personal forecast | bad release | `personalForecast` passes the user's name in an HTTP header, which fails for characters outside ASCII | errors for few users on one route of `geocode` | switch the release back |
-| Sick instance | failure flag | one of the defects above, targeted at a single `service.instance.id` | one instance slow or failing, its siblings healthy | none; the operator restarts it |
+| Sick instance | failure flag | one of the defects above, targeted at a single `service.instance.id` | one instance slow or failing, its siblings healthy | switch the flag back |
 | Bad cache release | bad release | a new cache key format never matches | no cache hits, upstream load rises | switch the release back |
 | Bad client release | bad release | a new client retries without a limit | request rate to the upstream multiplies, latency rises | switch the release back |
 

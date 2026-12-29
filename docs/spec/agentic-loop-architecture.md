@@ -40,7 +40,7 @@ Not each reaction needs a flag change, and not each needs an agent. A targeting 
 |---|---|---|---|---|
 | Reflex: a standing targeting rule in the baseline | each instance for itself, within one or two intervals | its own error rate and attributes | an instance that clearly fails raises its own sampling at once | rare failures, slowness, other instances, the parent service, causes |
 | Agent: temporary flag changes | the loop | all services and instances, over time | comparing instances, rare failures, narrowing down, naming a cause | what no telemetry shows |
-| Operator: approvals | a person | the finding and its evidence | personal data, wide changes, mitigation | - |
+| Operator: approvals | a person | the finding and its evidence | personal data, wide changes, workarounds | - |
 
 **Why the reflex is not enough.** A service runs as several instances, and often only one is sick. A rule on `service.name` raises all of them. A rule on the error rate raises the right one, but it cannot say that the others are healthy, and that comparison is the information: one sick instance points to its node, its version or its connections, all sick instances point to the code or a dependency. More instances also mean fewer requests for each, and below 10 requests per interval the extension reports no error rate at all.
 

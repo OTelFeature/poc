@@ -102,7 +102,7 @@ Domain terms are defined in the [glossary](glossary.md).
 | FR-048 | Detail at the source | As an operator, I want the services to create attributes, events and logs only while the flag asks for them so that unused detail costs nothing in the service. | High | Open |
 | FR-049 | Detailed sample | As an agent, I want a small share of traces to carry events at all times so that I can compare the incident with normal operation. | Medium | Open |
 | FR-050 | Random failures | As an operator, I want failures picked at random from a catalog of connection failures, failure flags and bad releases so that the agent faces a problem it was not prepared for. | High | Open |
-| FR-051 | Hidden truth | As an operator, I want the active failure kept from the agent and revealed on my command so that the audience can compare it with the finding. | High | Open |
+| FR-051 | Not told | As an operator, I want the agent not told which failure is active so that it has to find it from the telemetry, and the audience can compare. | High | Open |
 | FR-052 | Several failures | As an operator, I want several failures active at once, added and changed at random intervals when I ask for it, so that I can show how the loop handles more than one. | Medium | Open |
 | FR-053 | Choose the scope | As an agent, I want to adjust all services, one service, or a service with its parent so that I can start wide and then narrow down. | High | Open |
 | FR-054 | Follow one route | As an agent, I want to go deeper on one route and everything called below it so that other traffic stays lean. Depends on OTelFeature/poc#129. | Medium | Open |
@@ -121,6 +121,8 @@ Domain terms are defined in the [glossary](glossary.md).
 | FR-067 | Note hiccups | As an operator, I want deviations that end before the agent can act noted with time, instance and size so that they do not disappear in averages. | High | Open |
 | FR-068 | Set a trap | As an agent, I want to prepare detail that an instance switches on by itself when a hiccup returns so that my reaction time does not matter. | High | Open |
 | FR-069 | Remember in the process | As an agent, I want a service to keep the details of a request until it ends and send them only when it failed or was slow so that even a single hiccup can be explained. Needs new work in the extensions (OQ-28). | Medium | Deferred |
+| FR-070 | Flags on the spans | As an agent, I want to see on the spans which feature flags a request evaluated, and with which value, so that I can tell whether a flag is the cause. | High | Open |
+| FR-071 | Switch a bad flag back | As an operator, I want the agent to switch a flag back by itself when it is the cause of a failure so that users are served again without waiting for me. | High | Open |
 
 ## Non-Functional Requirements
 
@@ -188,5 +190,5 @@ Domain terms are defined in the [glossary](glossary.md).
 | C-025 | Independent metrics | Rate, error and duration metrics come from the services, never from spans, so more detail never looks like more errors. | Technical | High | Open |
 | C-026 | Events are log records | Events use the Logs API and carry the trace context. Span events are not used. | Technical | High | Open |
 | C-027 | The map stays | An adjustment never removes a trace or span that the baseline records. | Technical | High | Open |
-| C-028 | No giveaway | No telemetry names a failure flag or says that a failure was injected. Bad releases are exempt: their flag evaluations are recorded like those of any feature flag. | Technical | High | Open |
+| C-028 | No giveaway | Failure flags are named like ordinary features. Their evaluations are recorded on the spans like those of any flag, but nothing says that a flag is the bad one. | Technical | High | Open |
 | C-029 | Mitigations are declared | The agent can propose only flags that the operator declared as mitigation flags, with their allowed values. | Technical | High | Open |

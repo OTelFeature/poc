@@ -47,7 +47,7 @@ An autonomous feedback loop:
 2. **Detect.** The observer opens an incident when a service returns more errors, gets slower or uneven, or handles unexpectedly many or few requests. This is plain arithmetic, not a model's opinion.
 3. **Locate.** An agent reads metrics and the map, and raises sampling and spans through flagd where it needs a closer look.
 4. **Explain.** It narrows down to one service, its parent or a route, turns on attributes and events there, and names the likely root cause.
-5. **Mitigate.** It proposes a feature flag that works around the cause. The operator approves, the flag flips, and the metrics show whether it helped.
+5. **Fix.** The spans show which feature flags a failing request used. When one of them is the cause, the agent switches it back by itself. When only a workaround helps, it proposes one and the operator approves. The metrics show whether it worked.
 6. **Return.** Telemetry goes back to the baseline when the incident subsides, and at a fixed expiry in any case.
 
 ## Why it can be trusted
@@ -55,7 +55,7 @@ An autonomous feedback loop:
 - **Scoped:** an adjustment names services and a rung. The wider it is, the shallower it has to be.
 - **Within limits:** the flag service enforces the limits, not the agent. The agent's instructions are not a safeguard.
 - **Reversible without anyone alive:** each adjustment carries its expiry inside the targeting rule. It ends even if the agent and the observer are gone.
-- **A person where it matters:** the agent changes telemetry on its own, but never the behaviour of the application. A mitigation always waits for the operator, and so does an adjustment beyond the agent's authority.
+- **A person where it matters:** on its own the agent changes telemetry, and switches a flag back that it saw on failing requests. Personal data, workarounds and wide changes wait for the operator.
 
 ## Stakeholders
 
@@ -93,12 +93,14 @@ An autonomous feedback loop:
 A chaos switcher picks one or more failures at random and switches them. The agent does not know which, nor that a switcher exists. There are three sources:
 
 - **Connections**, broken from outside with [Toxiproxy](https://github.com/Shopify/toxiproxy): slow, cut or unreachable.
-- **Failure flags** in the services. Each one causes a genuine defect, such as a connection that is never returned or a query on a missing column. None throws an "injected failure" that names itself.
-- **Bad releases**: an ordinary feature flag whose new behaviour is broken. Here the flag is the root cause, and switching it back is the mitigation.
+- **Failure flags** in the services. Each one causes a genuine defect, such as a connection that is never returned or a query on a missing column. None throws an "injected failure" that names itself, and each is named like an ordinary feature.
+- **Bad releases**: a new feature behind a flag that does not work for everybody.
 
 The demo stack makes this interesting without any change: `weather` catches database errors, falls back to the upstream API and still answers 200. The error rate stays flat and only the latency rises. Metrics detect it, the map shows an unusual path, and only an event names the database error that the service swallowed.
 
 The master story of the demo is a bad release that fails for one kind of person: whoever has an umlaut in their name. See [agentic-loop-demo.md](agentic-loop-demo.md).
+
+The services record on their spans which flags they evaluated, as in the first talk (UC-007). The agent can therefore find a failure flag or a bad release from the traces, and switch it back. Nobody tells it which flag is the bad one.
 
 ## Hiccups
 
@@ -138,3 +140,4 @@ Numbered on from D1 to D6 in [vision.md](vision.md#decisions-taken-in-inception)
 | D18 | Hiccups are a known problem of the approach and are covered as far as possible: noted, trapped, and named as a limit (raised by Simon, 2026-12-29). |
 | D19 | One spec for the whole project, in this repository (Simon, 2026-12-29). |
 | D20 | The demo is about the agent. That plain targeting rules can be enough for known problems is a discussion point of the talk, not a component to build (Simon, 2026-12-29). |
+| D21 | The agent may fix malicious feature flags by itself. The spans show which flags were used, and that is how it finds them. The agent is not stopped on stage (Simon, 2026-12-29). |

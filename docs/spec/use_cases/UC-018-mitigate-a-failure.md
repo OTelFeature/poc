@@ -6,10 +6,10 @@
 **Use Case Name:** Mitigate a failure  
 **Primary Actor:** Agent, Operator  
 **Secondary Actors:** Flag service  
-**Goal:** Users are served again before the root cause is repaired, by switching a flag that the application offers.  
+**Goal:** Users are served again before the root cause is repaired, by switching the flag back that causes the failure, or by a workaround that the application offers.  
 **Trigger:** The agent has a finding, or the operator picks a mitigation flag.  
 **Status:** Draft  
-**Requirements:** FR-040, FR-043, FR-055, FR-056, FR-058, NFR-020, C-025, C-029  
+**Requirements:** FR-040, FR-043, FR-055, FR-056, FR-070, FR-071, FR-058, NFR-020, C-025, C-029  
 **Work Items:** none yet  
 **Test Cases:** TC-009, TC-011  
 **Script Beat:** agentic loop: Jörg: switching the release back  
@@ -17,33 +17,32 @@
 ## Preconditions
 
 - An incident is open.
-- The operator declared at least one mitigation flag for the demo stack.
+- The services record their flag evaluations on the spans (UC-007).
 
 ## Main Success Scenario
 
-1. The agent compares the root cause with the declared [mitigation flags](../entity_model.md#mitigation-flags).
-2. The agent proposes one, with its effect, its downside and the finding behind it.
-3. The operator approves (UC-014).
-4. The flag service switches the flag and flagd serves it.
+1. The agent finds on the spans of failing requests a flag that is not at its default value and fits the finding.
+2. The agent states why it takes this flag for the root cause.
+3. The agent asks the flag service to switch it back to its default value.
+4. The flag service checks the limits, switches the flag, and flagd serves it.
 5. The observer compares the indicators before and after, and records the effect.
-6. The agent reports whether the mitigation helped.
-7. The operator repairs the root cause.
-8. The operator undoes the mitigation.
-9. The observer confirms that the indicators stay normal.
+6. The agent reports what it switched, why, and whether it helped.
 
 ## Alternative Flows
 
-### A1: The root cause is a bad release
+### A1: No flag is the cause
 
-**Trigger:** The finding names a feature flag that changed shortly before the incident (step 1)  
+**Trigger:** The root cause is not a flag, such as a broken connection (step 1)  
 **Flow:**
 
-1. The agent proposes to switch that flag back.
-2. Use case continues at step 3. After step 6 the use case ends, because switching back removes the root cause.
+1. The agent proposes a declared [mitigation flag](../entity_model.md#mitigation-flags) that works around it, with its downside.
+2. The operator approves (UC-014).
+3. The flag service switches it, and the observer records the effect.
+4. The operator repairs the root cause and undoes the workaround. Use case ends.
 
-### A2: Operator declines
+### A2: Operator declines the workaround
 
-**Trigger:** The operator declines or does not answer (step 3)  
+**Trigger:** The operator declines or does not answer in A1 (step 1)  
 **Flow:**
 
 1. No flag changes and the agent goes on observing.
@@ -59,31 +58,32 @@
 3. The agent treats its finding as unconfirmed and continues the investigation (UC-012).
 4. Use case ends.
 
-### A4: The root cause is still there
+### A4: The operator undoes it
 
-**Trigger:** The indicators leave their normal range after the mitigation was undone (step 9)  
+**Trigger:** The operator does not agree with what the agent switched (step 6)  
 **Flow:**
 
-1. The observer offers the operator to switch the mitigation on again.
-2. Use case continues at step 7 when the operator accepts. Otherwise the use case ends.
+1. The operator restores the flag with one action.
+2. The agent does not switch this flag again during the incident.
+3. Use case ends.
 
 ## Postconditions
 
 ### Success Postconditions
 
 - The indicators are in their normal range.
-- Each workaround is undone. A bad release stays switched back.
+- A flag that was the cause stays switched back. A workaround is undone after the repair.
 
 ### Failure Postconditions
 
-- No mitigation flag changed without the operator's approval.
+- No workaround was switched on without the operator's approval.
 - An active mitigation is visible in the overview with its age.
 
 ## Business Rules
 
-### BR-001: Behaviour needs a person
+### BR-001: Back, but not elsewhere
 
-The agent never switches a mitigation flag on its own, however sure it is.
+On its own the agent switches only a flag that it saw on failing requests, only to its default value, and one at a time. Everything else that changes the application's behaviour needs the operator.
 
 ### BR-002: Metrics judge
 
@@ -96,3 +96,7 @@ A mitigation does not end by itself, because the failure would return unannounce
 ### BR-004: Support, not proof
 
 A mitigation that helps supports the finding behind it. It is no proof, because a workaround can fit more than one root cause.
+
+### BR-005: A used flag is not a guilty flag
+
+Working requests can use the same flag, as when a feature fails only for some users. That a flag was used is a hint. The agent switches it back only when it can say how the flag leads to the failure.

@@ -18,7 +18,7 @@
 - **What breaks:** one of three `weather` instances fails, the other two are healthy.
 - **What the audience sees:** the sick pod raises its own sampling through a targeting rule. Juliano asks about the others.
 - **What the agent does:** compares all three, looks closer at the sick one only, and says what sets it apart.
-- **What helps:** restart that pod.
+- **What helps:** the spans show a flag that is active on this pod only. The agent switches it back by itself.
 - **Needs:** three instances of `weather`; today there is one.
 
 ## S2: The user with an umlaut in the name
@@ -28,7 +28,7 @@ Jörg is an invented user. He stands for everybody whose name contains a charact
 - **What breaks:** a new feature passes the user's name along. It works for Anna and fails for Jörg, Zoë and Łukasz.
 - **What the audience sees:** about 2 % errors, too few for the usual alarm, and hardly any failing trace, because only 1 in 10 is recorded.
 - **What the agent does:** raises sampling, finds where it fails, **asks before it looks at names**, and sees that all of them contain a special character.
-- **What helps:** switch the feature back, after the operator's approval.
+- **What helps:** the spans show that all failing requests used the new feature's flag. The agent switches it back by itself.
 - **Needs:** users with names, and the new feature behind a flag.
 - **Checked:** the defect is real. The HTTP client that `geocode` uses refuses such names.
 
@@ -68,5 +68,6 @@ Jörg is an invented user. He stands for everybody whose name contains a charact
 1. Are S1 and S2 the right two? With 20 minutes in total, is one of them enough?
 2. Which spare: S3, S4, or a random failure that neither of us knows?
 3. S2: may the agent see user names after approval, or is that the wrong signal for this audience?
-4. Which scenario from practice is missing?
-5. Is a plain rule engine enough for S1, S4 and S5? See the [discussion point](agentic-loop-demo.md#discussion-point-is-a-plain-rule-engine-enough).
+4. The agent switches a bad flag back without asking. Is that the message we want, and are the limits clear enough: only flags seen on failing requests, only back to the default?
+5. Which scenario from practice is missing?
+6. Is a plain rule engine enough for S1, S4 and S5? See the [discussion point](agentic-loop-demo.md#discussion-point-is-a-plain-rule-engine-enough).

@@ -3,13 +3,13 @@
 ## Overview
 
 **ID:** TC-011  
-**Goal:** The master story of the [demo plan](../agentic-loop-demo.md): a release that fails for few users is detected, explained down to what those users have in common, and switched back.  
+**Goal:** The master story of the [demo plan](../agentic-loop-demo.md): a release that fails for few users is detected, explained down to what those users have in common, and switched back by the agent.  
 **Priority:** Critical  
 **Status:** Draft
 
 ## Roles
 
-- Operator: switches the release on, approves the personal attribute and the mitigation.
+- Operator: switches the release on, approves the personal attribute.
 - Agent: investigates. Automated runs use a scripted model, rehearsals the real one.
 
 ## Preconditions
@@ -24,7 +24,7 @@
 | 2 | Detect | An incident opens for `geocode`, none for `weather` | route `/forecast` | [UC-012](../use_cases/UC-012-investigate-a-failing-service.md) |
 | 3 | Sample | The agent raises sampling, then spans | `/forecast`, `geocode` | [UC-013](../use_cases/UC-013-adjust-instrumentation.md) |
 | 4 | Ask | The agent asks for `user.name` and the operator approves | 5 minutes | [UC-014](../use_cases/UC-014-decide-on-a-request.md) |
-| 5 | Mitigate | The agent proposes to switch the release back and the operator approves | `personalForecast` off | [UC-018](../use_cases/UC-018-mitigate-a-failure.md) |
+| 5 | Fix | The agent switches the flag back by itself | `personalForecast` off | [UC-018](../use_cases/UC-018-mitigate-a-failure.md) |
 | 6 | Return | Telemetry returns to the baseline | sample ratio 0.1 | [UC-015](../use_cases/UC-015-return-to-the-baseline.md) |
 
 ## Validation

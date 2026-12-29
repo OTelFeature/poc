@@ -76,7 +76,7 @@ here.
 | Failure | A problem the chaos switcher causes in the demo stack, such as a slow database connection. | |
 | Failure catalog | The failures the demo can induce, each with its effect and how to undo it. | |
 | Chaos switcher | The component that picks failures at random and switches them on and off. | Chaos monkey, Chaos tool |
-| Failure flag | A flag that switches a genuine defect in a service on. The agent never sees it. | |
+| Failure flag | A flag that switches a genuine defect in a service on. It has an ordinary name, and its evaluation is on the spans like that of any flag. | |
 | Bad release | A failure caused by an ordinary feature flag whose new behaviour is broken. The agent can see the flag. | |
 | Flag service | The component that merges the changes of all writers and is flagd's only source. | |
 | Writer | One party that changes flags: operator, agent or chaos switcher. Each has its own key and limits. | |

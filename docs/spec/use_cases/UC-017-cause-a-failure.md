@@ -63,9 +63,9 @@
 1. The operator resets the demo.
 2. Use case ends.
 
-### A5: The agent switched a bad release back
+### A5: The agent switched the flag back
 
-**Trigger:** A mitigation switches off the bad release that is the failure (step 4)  
+**Trigger:** The agent switches back the flag that causes the failure (step 4)  
 **Flow:**
 
 1. The chaos switcher counts the failure as ended and does not switch it on again.
@@ -85,12 +85,8 @@
 
 ### BR-001: Kept from the agent
 
-The agent learns neither the active failure nor that a chaos switcher exists. The flag service hides failure flags from the agent's key, the services do not record their evaluation, and the chaos switcher sends no telemetry to the observer.
+The agent is told neither which failure is active nor that a chaos switcher exists. It sees failure flags on the spans like any other flag, under ordinary names, and has to find out by itself which one matters.
 
 ### BR-002: Genuine defects
 
 A failure flag causes the defect itself. The errors, log records and events that follow are those the defect produces.
-
-### BR-003: A bad release is visible
-
-A bad release looks like any feature flag: the agent can see that it changed and when. Finding that connection is part of the investigation.

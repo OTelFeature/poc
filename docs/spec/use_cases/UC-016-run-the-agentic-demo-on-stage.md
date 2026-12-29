@@ -24,11 +24,11 @@
 2. The observer shows the quiet baseline and no incident.
 3. With the agent switched off, the operator makes one instance of `weather` sick, and that instance raises its own sampling.
 4. The operator switches the agent on. It compares the instances, adjusts the sick one and states a finding (UC-012).
-5. The operator undoes the failure and telemetry returns to the baseline (UC-015).
+5. The agent switches the flag back that made it sick, and telemetry returns to the baseline (UC-018, UC-015).
 6. The operator switches `personalForecast` on, and users with an umlaut in their name start to fail.
 7. The agent investigates, asks for the user's name, and states a finding (UC-012, UC-014).
-8. The agent proposes to switch the release back and the operator approves (UC-018).
-9. The operator stops the observer and the agent while an adjustment is active, and telemetry returns to the baseline by itself.
+8. The agent switches `personalForecast` back by itself (UC-018).
+9. The indicators return to normal, telemetry returns to the baseline, and the record shows each step.
 10. The operator resets the demo.
 
 ## Alternative Flows
