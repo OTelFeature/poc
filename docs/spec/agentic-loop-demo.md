@@ -67,7 +67,7 @@ A good place for it is between parts 2 and 3. Juliano: "With good conventions, c
 
 ## Running order
 
-The demo runs the whole time, visible next to or between the slides. Failures are started some minutes before the speakers get to them, so the agent works while they talk.
+The demo runs the whole time, visible in Dash0 next to or between the slides. Failures are started some minutes before the speakers get to them, so the agent works while they talk.
 
 | Minute | The speakers | Meanwhile in the demo |
 |---|---|---|
@@ -78,7 +78,7 @@ The demo runs the whole time, visible next to or between the slides. Failures ar
 | 7 to 9 | 2. The whole service: what the agent found | the agent switches the flag back that made the pod sick; at minute 8 the feature that fails for umlauts is switched on |
 | 9 to 10 | Discussion: is a plain rule engine enough? | first errors; the agent notices and raises sampling |
 | 10 to 15 | 3. The user with an umlaut (S2): what the agent did so far, then the approval live | the agent asks for the names, explains, and switches the feature back by itself |
-| 15 to 17 | 4. Who is in control: what the agent may do alone, the record, how to undo it | errors are gone, telemetry returns to the baseline |
+| 15 to 17 | 4. Who is in control: what the agent may do alone, its trace in Dash0 as the record, how to undo it | errors are gone, telemetry returns to the baseline |
 | 17 to 19 | Trade-offs: hiccups we miss, cost, wrong findings, when not to use an agent | quiet again |
 | 19 to 20 | Close: what to take home, link to the repository | quiet |
 
@@ -93,7 +93,7 @@ Two minutes, for people who did not see the first talk. One sentence each:
 
 ### What this asks of the demo
 
-- **The screen explains itself.** The overview shows in large type what the agent is doing right now and why, one line per step, readable from the back of the room.
+- **Dash0 is the screen.** It shows the errors, the failing trace, and the agent's own trace with one span for each step. The observer's overview is needed only for the approval and for one large line that says what the agent is doing right now.
 - **The agent waits for the speakers.** A request stays open until the operator answers, so an early question from the agent does not get lost. On stage the 5 minutes after which a request lapses (UC-014 A2) are set to 15.
 - **One failure at a time.** The first is healed before the second starts, so that the audience can follow.
 - **Each part has a recording** to switch to (UC-016 A1).

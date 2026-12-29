@@ -372,6 +372,7 @@ row so references stay valid.
 | OQ-28 | Do the extensions get a memory: keep the details of each request until it ends, and send them only when it failed or was slow (FR-069)? It is the only real answer to a single hiccup, and it costs memory and CPU in the service all the time. | **Open.** Recommendation: Not for the talk. Name it as the next step, and open an issue in OTelFeature/poc for the idea. | Simon | agentic loop |
 | OQ-29 | Which agent runs the loop? | **Open.** Recommendation: The observer offers its tools over MCP, so that adopters can use the agent they have. The speakers choose one for the stage. The spec depends on none. | Simon | agentic loop |
 | OQ-30 | Which error scenarios are shown on stage? See [agentic-loop-scenarios.md](agentic-loop-scenarios.md). | **Open.** Recommendation: S1 and S2, with S3 as the spare. | Simon and Juliano | agentic loop |
+| OQ-31 | `user.name` reaches Dash0 as well once it is approved, because it is on the spans. Is that acceptable? | **Open.** Recommendation: Yes for the demo, because the names are invented. The talk mentions it: approving an attribute means approving it for each place the telemetry goes. | Simon and Juliano | agentic loop |
 
 ## Validation
 

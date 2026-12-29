@@ -96,7 +96,7 @@ Domain terms are defined in the [glossary](glossary.md).
 | FR-042 | Stop the loop | As an operator, I want one action that removes all adjustments and blocks new ones so that I can take over at once. | High | Open |
 | FR-043 | Record decisions | As an operator, I want each incident, adjustment, refusal and decision recorded with its reason so that I can explain afterwards what happened. | High | Open |
 | FR-044 | Run on stage | As an operator, I want to start, break and reset the demo with one command each so that I can rehearse and repeat it. | High | Open |
-| FR-045 | Dash0 | As an operator, I want to use Dash0 next to the direct export so that the talk shows the loop with a vendor's product. Specified after the core loop, before the talk. | High | Deferred |
+| FR-045 | Show it in Dash0 | As an operator, I want the problem and the agent's work shown in Dash0 on stage so that the audience sees them in a real observability tool. | High | Open |
 | FR-046 | Flagsmith UI | As an operator, I want adjustments made in Flagsmith so that they are visible in its UI. | Medium | Deferred |
 | FR-047 | Read rung by rung | As an agent, I want to read each rung before I ask for the next so that my context holds only what the question needs. | High | Open |
 | FR-048 | Detail at the source | As an operator, I want the services to create attributes, events and logs only while the flag asks for them so that unused detail costs nothing in the service. | High | Open |
@@ -123,6 +123,8 @@ Domain terms are defined in the [glossary](glossary.md).
 | FR-069 | Remember in the process | As an agent, I want a service to keep the details of a request until it ends and send them only when it failed or was slow so that even a single hiccup can be explained. Needs new work in the extensions (OQ-28). | Medium | Deferred |
 | FR-070 | Flags on the spans | As an agent, I want to see on the spans which feature flags a request evaluated, and with which value, so that I can tell whether a flag is the cause. | High | Open |
 | FR-071 | Switch a bad flag back | As an operator, I want the agent to switch a flag back by itself when it is the cause of a failure so that users are served again without waiting for me. | High | Open |
+| FR-072 | The agent's work as a trace | As an operator, I want each investigation recorded as a trace of its own, with a span for each step and its reason, linked to the failing traces, so that I can follow the agent where I look at everything else. | High | Open |
+| FR-073 | Mark the failing trace | As an operator, I want the agent to add a span with its finding to a failing trace so that whoever opens that trace sees the explanation. | Medium | Open |
 
 ## Non-Functional Requirements
 
@@ -183,7 +185,7 @@ Domain terms are defined in the [glossary](glossary.md).
 | C-018 | Part of the demo stack | The observer, the flag service and the chaos switcher are components of this repository, start with Docker Compose and are published as prebuilt images like the other services (NFR-017). | Technical | High | Open |
 | C-019 | Unmodified components | flagd and the Collector run as released; only their configuration changes. | Technical | High | Open |
 | C-020 | One flag source | flagd has exactly one source, the flag service, which serves the complete configuration over flagd's gRPC sync protocol (see [Evidence](agentic-loop-architecture.md#evidence)). | Technical | High | Open |
-| C-021 | No vendor required | The feedback loop works without an observability vendor; Dash0 is an addition. | Business | High | Open |
+| C-021 | No vendor required | The feedback loop works without an observability vendor; Dash0 shows what happens, but nothing in the loop reads from it. | Business | High | Open |
 | C-022 | Metric interval | `geocode` and `weather` export metrics at least every 5 seconds. | Technical | High | Open |
 | C-023 | Talk date | The stage journey passes its test case by 2027-02-28, two weeks before the talk. *Proposed.* | Schedule | High | Open |
 | C-024 | Online stage | The stage has a network connection for the agent's model and Dash0. | Technical | High | Open |

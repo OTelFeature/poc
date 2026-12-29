@@ -74,7 +74,6 @@ An autonomous feedback loop:
 
 ## Later steps, before the talk
 
-- Dash0 on stage, next to the direct export. The loop itself does not depend on it.
 - Flags changed through Flagsmith and shown in its UI.
 
 ## Non-goals
@@ -101,6 +100,17 @@ The demo stack makes this interesting without any change: `weather` catches data
 The master story of the demo is a bad release that fails for one kind of person: whoever has an umlaut in their name. See [agentic-loop-demo.md](agentic-loop-demo.md).
 
 The services record on their spans which flags they evaluated, as in the first talk (UC-007). The agent can therefore find a failure flag or a bad release from the traces, and switch it back. Nobody tells it which flag is the bad one.
+
+## Dash0 shows it
+
+The demo stack already sends its telemetry to Dash0 when a machine opts in (C-016). On stage, Dash0 is the screen the audience looks at. It shows the actual problem, from the same data the agent works with.
+
+The agent's own work appears there too, because it is telemetry as well:
+
+- **A trace of its own** for each investigation: one span for each step, with what the agent did and why, linked to the failing traces.
+- **A span in the failing trace** with the finding, so that whoever opens that trace sees the explanation next to the error.
+
+Without Dash0 the same traces appear in Aspire. The loop itself reads from neither.
 
 ## Hiccups
 
@@ -141,3 +151,4 @@ Numbered on from D1 to D6 in [vision.md](vision.md#decisions-taken-in-inception)
 | D19 | One spec for the whole project, in this repository (Simon, 2026-12-29). |
 | D20 | The demo is about the agent. That plain targeting rules can be enough for known problems is a discussion point of the talk, not a component to build (Simon, 2026-12-29). |
 | D21 | The agent may fix malicious feature flags by itself. The spans show which flags were used, and that is how it finds them. The agent is not stopped on stage (Simon, 2026-12-29). |
+| D22 | Dash0 shows the actual problem on stage. The agent adds a span to the failing trace, or a trace of its own (Simon, 2026-12-29). |

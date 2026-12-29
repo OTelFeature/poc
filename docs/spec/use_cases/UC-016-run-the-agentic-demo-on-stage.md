@@ -8,7 +8,7 @@
 **Goal:** The operator shows the whole loop live within the talk, following the [demo plan](../agentic-loop-demo.md), and can repeat it.  
 **Trigger:** The operator starts the demo.  
 **Status:** Draft  
-**Requirements:** FR-044, NFR-019, NFR-025, C-017, C-021, C-023, C-024  
+**Requirements:** FR-044, FR-045, NFR-019, NFR-025, C-017, C-021, C-023, C-024  
 **Work Items:** none yet  
 **Test Cases:** TC-010, TC-011  
 **Script Beat:** agentic loop: all  
@@ -20,15 +20,15 @@
 
 ## Main Success Scenario
 
-1. The operator opens the overview.
-2. The observer shows the quiet baseline and no incident.
+1. The operator opens Dash0, and the observer's overview for the approvals.
+2. Both show the quiet baseline and no incident.
 3. With the agent switched off, the operator makes one instance of `weather` sick, and that instance raises its own sampling.
 4. The operator switches the agent on. It compares the instances, adjusts the sick one and states a finding (UC-012).
 5. The agent switches the flag back that made it sick, and telemetry returns to the baseline (UC-018, UC-015).
 6. The operator switches `personalForecast` on, and users with an umlaut in their name start to fail.
 7. The agent investigates, asks for the user's name, and states a finding (UC-012, UC-014).
 8. The agent switches `personalForecast` back by itself (UC-018).
-9. The indicators return to normal, telemetry returns to the baseline, and the record shows each step.
+9. The indicators return to normal and telemetry returns to the baseline. The operator opens the failing trace and the agent's trace in Dash0.
 10. The operator resets the demo.
 
 ## Alternative Flows
@@ -57,6 +57,14 @@
 
 1. The operator causes a random failure, lets the agent investigate, reveals the failure and compares it with the finding (UC-017).
 2. Use case continues at step 9.
+
+### A4: Dash0 cannot be reached
+
+**Trigger:** Dash0 does not load or shows no new data (step 1)  
+**Flow:**
+
+1. The operator shows the same traces in Aspire.
+2. Use case continues at step 3.
 
 ## Postconditions
 

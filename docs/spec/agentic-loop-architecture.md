@@ -14,6 +14,8 @@ flowchart LR
         observer <--> op["operator's view"]
     end
     col -- "OTLP/HTTP" --> observer
+    col -- "OTLP" --> dash0["Dash0 (stage)<br/>Aspire (always)"]
+    observer -- "its own trace" --> col
     observer -- "adjustments, mitigations" --> fs["flag service"]
     chaos["chaos switcher"] -- "failure flags, bad releases" --> fs
     chaos -- "connection failures" --> toxi

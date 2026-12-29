@@ -9,7 +9,7 @@
 **Goal:** The agent finds the likely root cause of an incident, first wide and shallow, then narrow and deep, and only as far as the question needs.  
 **Trigger:** The observer opens an incident for a service.  
 **Status:** Draft  
-**Requirements:** FR-030, FR-035, FR-036, FR-043, FR-047, FR-049, FR-053, FR-054, FR-060, FR-061, FR-062, FR-064, FR-065, NFR-018, NFR-019, NFR-026, NFR-029, C-025  
+**Requirements:** FR-030, FR-035, FR-036, FR-043, FR-047, FR-049, FR-053, FR-054, FR-060, FR-061, FR-062, FR-064, FR-065, FR-070, FR-072, FR-073, NFR-018, NFR-019, NFR-026, NFR-029, C-025  
 **Work Items:** none yet  
 **Test Cases:** TC-009, TC-010, TC-011  
 **Script Beat:** agentic loop: The whole service; Jörg  
@@ -157,3 +157,7 @@ The agent reads a rung before it asks for the next one. The observer answers wit
 ### BR-004: Success can hide a failure
 
 A service that answers without errors can still be failing. The agent does not take a flat error rate as proof of health while another indicator is outside its normal range.
+
+### BR-005: The work is visible as telemetry
+
+The observer records each investigation as a trace of its own, linked to the failing traces, and adds a span with the finding to one of them. It leaves this telemetry out of its own indicators, so the agent never investigates itself. If Dash0 or Aspire cannot be reached, the investigation goes on.

@@ -37,6 +37,7 @@
 6. **Declined**: when the operator declines `user.name`, the finding still names the encoding error from the event, and says that it cannot tell who is affected.
 7. **Healthy again**: after the mitigation, a forecast for `Jörg` succeeds.
 8. **Conformance**: the recorded telemetry passes the check of NFR-030.
+9. **Visible**: the investigation is one trace with a span for each step, linked to a failing trace, and that failing trace contains a span with the finding. Neither changes an indicator.
 
 ## Postconditions
 
