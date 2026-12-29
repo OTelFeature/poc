@@ -1,0 +1,59 @@
+{
+  "skills": {
+    "entity-model": {
+      "commit": "05af8163838df704620ebe1121cd6019dbce276c",
+      "computedHash": "e935fb2e069552840f27152238b5dd723ba6d1fdb578e447835339203f38db75",
+      "installMode": "copy",
+      "ref": "aiup-core-v2.28.0",
+      "skillPath": "aiup-core/skills/entity-model/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "requirements": {
+      "commit": "05af8163838df704620ebe1121cd6019dbce276c",
+      "computedHash": "afbdb0e2d428c10a96c6163afaecb59145ddd358c70463d0c8ab4406c07c5252",
+      "installMode": "copy",
+      "ref": "aiup-core-v2.28.0",
+      "skillPath": "aiup-core/skills/requirements/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "spec-review": {
+      "commit": "05af8163838df704620ebe1121cd6019dbce276c",
+      "computedHash": "90337f625c78e954344a2f810ea2822b65ebccdd09bc8658e8400ed2c1683452",
+      "installMode": "copy",
+      "ref": "aiup-core-v2.28.0",
+      "skillPath": "aiup-core/skills/spec-review/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "test-case": {
+      "commit": "05af8163838df704620ebe1121cd6019dbce276c",
+      "computedHash": "fab501f9b23e1ef3aed534afe6a8107ae6d91b758f00a7e4dc4b36eba86f215e",
+      "installMode": "copy",
+      "ref": "aiup-core-v2.28.0",
+      "skillPath": "aiup-core/skills/test-case/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "use-case-diagram": {
+      "commit": "05af8163838df704620ebe1121cd6019dbce276c",
+      "computedHash": "8c5d3f6f8c31d1096e3ec2eef2b537eb115373d420e9b086cc31d89d55453a96",
+      "installMode": "copy",
+      "ref": "aiup-core-v2.28.0",
+      "skillPath": "aiup-core/skills/use-case-diagram/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "use-case-spec": {
+      "commit": "05af8163838df704620ebe1121cd6019dbce276c",
+      "computedHash": "3ad114a44bd49df4befb5159ce609c9a661c2b02a2d4aa7d651cff3880a6dc1a",
+      "installMode": "copy",
+      "ref": "aiup-core-v2.28.0",
+      "skillPath": "aiup-core/skills/use-case-spec/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

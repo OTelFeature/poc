@@ -231,6 +231,9 @@ compose.dash0.yaml        # opt-in Dash0 overlay, enabled per laptop via .env (C
 .env.dash0.example        # the .env lines that enable it
 ci/Dockerfile             # toolchain image (make test, make shell, make e2e)
 STAGE.md                  # stage runbook: one command per script beat
+AGENTS.md                 # instructions for coding agents (CLAUDE.md imports it)
+.agents/skills/           # AI Unified Process skills, pinned in skills-lock.json
+docs/spec/                # the specification: requirements, use cases, test cases
 Makefile                  # build/start/stop shortcuts around docker compose
 src/
   geocode/                # FastAPI geocoding service (uv + Docker)
@@ -243,6 +246,14 @@ src/
   stub-apis/              # offline stand-in for Nominatim and Open-Meteo
   otel-collector/         # collector config.yaml, plus dash0.yaml (opt-in, C-016)
 ```
+
+## Contributing with a coding agent
+
+The demo is built from a [specification](docs/spec/README.md) that follows
+the [AI Unified Process](https://unifiedprocess.ai/). The skills for it come
+with the clone, so Claude Code, Codex, Cursor, Pi and other agents that read
+`AGENTS.md` can use them without installing anything. Start with
+[AGENTS.md](AGENTS.md).
 
 ## Talk to us
 
