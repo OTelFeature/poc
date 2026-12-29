@@ -77,6 +77,21 @@ Targeting is already a rule engine. With good conventions for metrics and spans,
 
 A good place for it is between parts 2 and 3. Juliano: "With good conventions, couldn't I just write rules for this?" Simon: "For the problems you already know, yes." Then comes Jörg.
 
+## Discussion point: why not OpAMP?
+
+OpAMP manages agents from a distance, most often Collectors. Where it controls a Collector, the filtering happens there: each service still creates and sends everything, all the time. **With flags the decision is made at the source**, before a span or event exists. What nobody needs is never created and never sent.
+
+**Do not say that OpAMP can only filter in the Collector.** OpenTelemetry's Java contrib repository has an incubating module, [dynamic-control](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/dynamic-control), that receives a new sampling rate over OpAMP inside the service. It builds on the proposed [Telemetry Policy](https://github.com/open-telemetry/opentelemetry-specification/pull/4738). Somebody in the audience may work on it.
+
+| | OpAMP | Feature flags |
+|---|---|---|
+| Delivers | a configuration for an agent or a service | a rule that is evaluated for each decision |
+| Can tell apart | the agents it is sent to | requests, routes, services and pods, by their attributes |
+| Also switches the application | no | yes, which is how the bad feature is switched back |
+| Comes from | OpenTelemetry | the flag system a team may already have |
+
+**The short answer for the stage:** "OpAMP is good at configuring your fleet. We need a decision for each request, at the source, and with the same tool that switches off the broken feature." The two do not exclude each other: OpAMP could one day deliver such rules.
+
 ## Running order
 
 The demo runs the whole time, visible in Dash0 next to or between the slides. Failures are started some minutes before the speakers get to them, so the agent works while they talk.
