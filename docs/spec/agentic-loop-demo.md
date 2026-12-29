@@ -2,6 +2,18 @@
 
 What the audience sees, and which use cases it takes. The talk fills 20 minutes in total, a short recap of the first talk included. The demo runs in the background from start to end. Times are targets for rehearsal.
 
+## What people take home
+
+**Whoever is on call opens the incident and finds the data they need already there.** They do not search for the needle in the haystack, or for the car key in the lake. They start with the problem.
+
+| | Without the loop | With the loop |
+|---|---|---|
+| When the on-call person arrives | much data, most of it about requests that worked, and the detail that matters was never recorded | the failing requests, with detail, next to normal ones to compare |
+| First question | where do I look? | is this explanation right? |
+| What is already done | nothing | the bad flag is switched back, or a workaround is suggested |
+
+It holds for each reader: a person, our agent, or a vendor's AI. All of them do better with a small amount of the right data.
+
 ## Master story: Jörg gets no forecast
 
 Jörg is an invented user of the demo. He stands for everybody whose name contains a character such as ö, ë or Ł.
@@ -80,7 +92,7 @@ The demo runs the whole time, visible in Dash0 next to or between the slides. Fa
 | 10 to 15 | 3. The user with an umlaut (S2): what the agent did so far, then the approval live | the agent asks for the names, explains, and switches the feature back by itself |
 | 15 to 17 | 4. Who is in control: what the agent may do alone, its trace in Dash0 as the record, how to undo it | errors are gone, telemetry returns to the baseline |
 | 17 to 19 | Trade-offs: hiccups we miss, cost, wrong findings, when not to use an agent | quiet again |
-| 19 to 20 | Close: what to take home, link to the repository | quiet |
+| 19 to 20 | Close: whoever is on call starts with the problem, not with the search. Link to the repository | quiet |
 
 ### Recap: what we did last time
 

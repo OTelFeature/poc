@@ -61,6 +61,7 @@ An autonomous feedback loop:
 
 | Stakeholder | Need |
 |---|---|
+| Whoever is on call | Find the data about the problem already there, and start with the problem instead of the search |
 | Talk audience | See a service break and the loop react live; take away an approach that needs no specific vendor |
 | Operator (Simon on stage) | Watch, ask, approve, and stop the loop at any time |
 | Adopters | Clone this repository and run the loop with Docker, as with the first talk's demo |
