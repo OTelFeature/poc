@@ -1,6 +1,6 @@
 # Demo plan
 
-What the audience sees, and which use cases it takes. The talk fills 20 minutes in total, a short recap of the first talk included. The demo gets 11 of them. Times are targets for rehearsal.
+What the audience sees, and which use cases it takes. The talk fills 20 minutes in total, a short recap of the first talk included. The demo runs in the background from start to end. Times are targets for rehearsal.
 
 ## Master story: Jörg gets no forecast
 
@@ -67,18 +67,20 @@ A good place for it is between parts 2 and 3. Juliano: "With good conventions, c
 
 ## Running order
 
-| Minute | Part | Content | Demo |
-|---|---|---|---|
-| 0 to 1 | Opening | Telemetry is configured once: too much on a quiet day, too little on a bad one | - |
-| 1 to 3 | Recap: what we did last time | See below. Ends on the running stack, quiet, with sampling at 0.1 | on screen |
-| 3 to 5 | The idea | Metrics detect, spans map, events explain. Who turns the detail up? An agent | - |
-| 5 to 7 | 1. One pod | S1: the sick pod raises its own sampling. "What about the others?" | live |
-| 7 to 9 | 2. The whole service | The agent compares the three pods and looks closer at one | live |
-| 9 to 10 | Discussion | Is a plain rule engine enough? | - |
-| 10 to 15 | 3. The user with an umlaut | S2: the whole loop, with both approvals | live |
-| 15 to 17 | 4. Who is in control | The agent is stopped, and telemetry returns by itself. Limits and record | live |
-| 17 to 19 | Trade-offs | Hiccups we miss, what the agent costs, where it is wrong, when not to use one | - |
-| 19 to 20 | Close | What to take home, link to the repository | - |
+The demo runs the whole time, visible next to or between the slides. Failures are started some minutes before the speakers get to them, so the agent works while they talk.
+
+| Minute | The speakers | Meanwhile in the demo |
+|---|---|---|
+| 0 to 1 | Opening: telemetry is configured once, too much on a quiet day, too little on a bad one | quiet, sampling at 0.1 |
+| 1 to 3 | Recap: what we did last time, see below | quiet; at minute 3 one pod is made sick, the agent is still off |
+| 3 to 5 | The idea: metrics detect, spans map, events explain. Who turns the detail up? An agent | the sick pod raises its own sampling |
+| 5 to 7 | 1. One pod (S1). "What about the others?" | the agent is switched on and compares the three pods |
+| 7 to 9 | 2. The whole service: what the agent found | the pod is healed; at minute 8 the feature that fails for umlauts is switched on |
+| 9 to 10 | Discussion: is a plain rule engine enough? | first errors; the agent notices and raises sampling |
+| 10 to 15 | 3. The user with an umlaut (S2): what the agent did so far, then both approvals live | the agent asks for the names, explains, suggests to switch the feature back |
+| 15 to 17 | 4. Who is in control: limits and record | the agent is stopped while telemetry is raised, and it returns by itself |
+| 17 to 19 | Trade-offs: hiccups we miss, cost, wrong findings, when not to use an agent | quiet again |
+| 19 to 20 | Close: what to take home, link to the repository | quiet |
 
 ### Recap: what we did last time
 
@@ -89,12 +91,14 @@ Two minutes, for people who did not see the first talk. One sentence each:
 3. Rules used the names of the OpenTelemetry semantic conventions, down to sampling that follows the error rate.
 4. What was missing: somebody still had to write each rule and flip each flag. That is where this talk begins.
 
-### Keeping to the time
+### What this asks of the demo
 
-- **The agent's thinking time is the risk.** Part 3 has 5 minutes, and the agent needs several turns. While it works, the speakers talk about what it does. Each part has a recording to switch to (UC-016 A1).
-- **If time runs short**, the discussion at minute 9 goes first, then part 2 is told instead of shown. Parts 3 and 4 stay.
-- **A spare scenario does not fit into the 20 minutes.** It is for the questions afterwards.
-- **What parts 1 and 2 need:** three instances of `weather`, and a sick one that clearly fails. The agent is switched on after part 1, so that the audience sees the rule alone first.
+- **The screen explains itself.** The overview shows in large type what the agent is doing right now and why, one line per step, readable from the back of the room.
+- **The agent waits for the speakers.** A request stays open until the operator answers, so an early question from the agent does not get lost. On stage the 5 minutes after which a request lapses (UC-014 A2) are set to 15.
+- **One failure at a time.** The first is healed before the second starts, so that the audience can follow.
+- **Each part has a recording** to switch to (UC-016 A1).
+- **If time runs short**, the discussion at minute 9 goes first. Parts 3 and 4 stay.
+- **Needed:** three instances of `weather`, and a sick one that clearly fails.
 
 ## Scenarios
 

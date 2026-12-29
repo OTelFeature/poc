@@ -83,7 +83,7 @@ Domain terms are defined in the [glossary](glossary.md).
 | FR-029 | Receive telemetry | As an operator, I want metrics, traces and log records (events included) sent from the demo stack's Collector to the observer so that the loop needs no telemetry backend. | High | Open |
 | FR-030 | Derive indicators | As an agent, I want request rate, error rate, latency and telemetry rate per service so that I can judge a service without reading raw data. | High | Open |
 | FR-031 | Discard raw telemetry | As an operator, I want raw telemetry dropped once it leaves the window so that the observer never becomes a telemetry store. | High | Open |
-| FR-032 | Live overview | As an operator, I want to see each service's indicators, the map, the current rung and active adjustments so that I know what the loop is doing. | High | Open |
+| FR-032 | Live overview | As an operator, I want to see each service's indicators, the map, the current rung and active adjustments, and in one line what the agent is doing right now and why, so that I and an audience can follow the loop. | High | Open |
 | FR-033 | Ask about the system | As an operator, I want to ask about the running system in plain language so that I need no query language. | High | Open |
 | FR-034 | Make views | As an operator, I want the agent to make a view from indicators so that I see what matters for the current question. | Medium | Open |
 | FR-035 | Detect incidents | As an operator, I want an incident opened for the usual problems (more errors, slower or uneven responses, unexpectedly high or missing load) so that the agent starts without being asked. | High | Open |
