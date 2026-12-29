@@ -351,8 +351,8 @@ Before the talk, each starting with its own use case: Dash0 (FR-045), then Flags
 
 ### What has to happen next
 
-1. Simon reviews [agentic-loop-vision.md](agentic-loop-vision.md) and [agentic-loop-demo.md](agentic-loop-demo.md): is this the talk?
-2. Simon answers the open questions OQ-17 to OQ-29 in the [README](README.md#open-questions). OQ-18, OQ-20 and OQ-26 shape the contracts, the others can follow.
+1. Simon and Juliano agree on the [scenarios](agentic-loop-scenarios.md) (OQ-30), and Simon reviews [agentic-loop-vision.md](agentic-loop-vision.md) and [agentic-loop-demo.md](agentic-loop-demo.md): is this the talk?
+2. Simon answers the open questions OQ-17 to OQ-30 in the [README](README.md#open-questions). OQ-18, OQ-20 and OQ-26 shape the contracts, the others can follow.
 3. The answers go into the spec, and the use cases move from Draft to Approved.
 4. The facts still to confirm are settled at the start of the work package that needs them:
 

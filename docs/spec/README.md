@@ -59,7 +59,7 @@ The core ideas, as they apply here:
 | Construction | [use_cases/](use_cases) | One spec per use case, `UC-XXX-name.md` |
 | Construction | [test_cases/](test_cases) | End-to-end journeys with acceptance checks, `TC-XXX-name.md` |
 | Construction | [ratio-parity.md](ratio-parity.md) | Why Java and Python can disagree at the same `traceSampleRatio`, and the `fractional` fix (UC-004 BR-008) |
-| Inception | [agentic-loop-vision.md](agentic-loop-vision.md), [agentic-loop-demo.md](agentic-loop-demo.md) | The second talk, *Agentic Self-Tuning Telemetry*: problem, principle, goals, decisions D7 onwards, and what is shown on stage |
+| Inception | [agentic-loop-vision.md](agentic-loop-vision.md), [agentic-loop-demo.md](agentic-loop-demo.md), [agentic-loop-scenarios.md](agentic-loop-scenarios.md) | The second talk, *Agentic Self-Tuning Telemetry*: problem, principle, goals, decisions D7 onwards, and what is shown on stage |
 | Elaboration | [agentic-loop-architecture.md](agentic-loop-architecture.md) | Components of the loop, who decides what, what happens when something stops, measured evidence |
 | All | [traceability.md](traceability.md) | Script beat ↔ requirement ↔ use case ↔ test case ↔ issue |
 
@@ -371,6 +371,7 @@ row so references stay valid.
 | OQ-27 | Can the stage laptop run three instances of `weather`? D17 needs them, and each is a Java process. | **Open.** Recommendation: Measure it in WP-6. If it is too much, use three of `geocode`, which is Python. | Simon | agentic loop |
 | OQ-28 | Do the extensions get a memory: keep the details of each request until it ends, and send them only when it failed or was slow (FR-069)? It is the only real answer to a single hiccup, and it costs memory and CPU in the service all the time. | **Open.** Recommendation: Not for the talk. Name it as the next step, and open an issue in OTelFeature/poc for the idea. | Simon | agentic loop |
 | OQ-29 | Which agent runs the loop? | **Open.** Recommendation: The observer offers its tools over MCP, so that adopters can use the agent they have. The speakers choose one for the stage. The spec depends on none. | Simon | agentic loop |
+| OQ-30 | Which error scenarios are shown on stage? See [agentic-loop-scenarios.md](agentic-loop-scenarios.md). | **Open.** Recommendation: S1 and S2, with S3 as the spare. | Simon and Juliano | agentic loop |
 
 ## Validation
 

@@ -78,12 +78,6 @@ The spare part is for a longer slot, a workshop or the questions afterwards. If 
 
 What parts 1 and 2 need: three instances of `weather`, a sick instance whose own error rate is clearly above 5 % with at least 10 requests in 10 seconds, and the overview showing instances side by side. In part 1 the agent stays switched off, so that the audience sees the rule alone.
 
-## Other candidates
+## Scenarios
 
-| Story | Shows | Verdict |
-|---|---|---|
-| Swallowed database error: `weather` answers 200, only slower | A flat error rate is no proof of health | First choice for the spare part |
-| Connection leak | Slowly getting worse | In the catalog. Too slow to watch on stage |
-| Retry storm after a bad client release | Cause and effect in different services | In the catalog |
-| Slow upstream | Only cache misses are affected | In the catalog |
-| Too much telemetry: the agent lowers a noisy service | Cost | Left out, see OQ-19 |
+Which failures are shown is not agreed yet. All candidates, with a proposal for each, are in [agentic-loop-scenarios.md](agentic-loop-scenarios.md).
