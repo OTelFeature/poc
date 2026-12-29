@@ -7,7 +7,7 @@
 | # | Scenario | The point it makes | Proposed for | Simon | Juliano |
 |---|---|---|---|---|---|
 | S1 | One sick pod | One pod knows only itself. Somebody has to compare | **Stage, opening** | open | open |
-| S2 | Jörg gets no forecast | A failure for a few people, invisible in averages. This is where the agent earns its place | **Stage, main story** | open | open |
+| S2 | The user with an umlaut in the name | A failure for a few people, invisible in averages. This is where the agent earns its place | **Stage, main story** | open | open |
 | S3 | The error nobody reports | Everything answers 200, and still something is broken | **Spare** | open | open |
 | S4 | Sudden high load | More telemetry is not always the answer | Alternative spare | open | open |
 | S5 | Responses vary wildly | The average looks fine, the experience does not | Not on stage | open | open |
@@ -21,7 +21,9 @@
 - **What helps:** restart that pod.
 - **Needs:** three instances of `weather`; today there is one.
 
-## S2: Jörg gets no forecast
+## S2: The user with an umlaut in the name
+
+Jörg is an invented user. He stands for everybody whose name contains a character such as ö, ë or Ł.
 
 - **What breaks:** a new feature passes the user's name along. It works for Anna and fails for Jörg, Zoë and Łukasz.
 - **What the audience sees:** about 2 % errors, too few for the usual alarm, and hardly any failing trace, because only 1 in 10 is recorded.

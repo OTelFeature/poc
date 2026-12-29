@@ -4,6 +4,8 @@ What the audience sees, and which use cases it takes. The talk has 30 minutes, t
 
 ## Master story: Jörg gets no forecast
 
+Jörg is an invented user of the demo. He stands for everybody whose name contains a character such as ö, ë or Ł.
+
 `geocode` has a new feature, `personalForecast`: it passes the user's name to `weather` so that the forecast can greet them. It works for Anna. For Jörg it fails, because the HTTP client refuses a header value with an umlaut. `geocode` does not catch that error, answers 500, and never calls `weather`.
 
 It is a genuine defect, not an injected one. Confirmed with `httpx` 0.28.1, the version `geocode` pins: `Anna` and `O'Brien` pass; `Jörg`, `Zoë`, `Łukasz` and `李` raise `UnicodeEncodeError`.
